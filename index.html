@@ -64,6 +64,7 @@ header{position:fixed;top:0;left:0;width:100%;background:rgba(10,10,10,.9);backd
 .nav-links a::after{content:'';position:absolute;width:0;height:2px;bottom:-4px;left:0;background:var(--blue-glow);transition:width .3s}
 .nav-links a:hover::after{width:100%}
 .nav-links a:hover{color:var(--blue-glow)}
+.nav-links .count{font-size:.7rem;color:var(--orange-neon);margin-left:4px;vertical-align:super}
 .nav-actions{display:flex;align-items:center;gap:var(--space-md)}
 .hamburger{display:none;cursor:pointer;background:none;border:none;z-index:1100}
 .hamburger .bar{display:block;width:25px;height:3px;margin:5px auto;background:var(--text-main);transition:all .3s ease-in-out}
@@ -88,26 +89,38 @@ header{position:fixed;top:0;left:0;width:100%;background:rgba(10,10,10,.9);backd
 
 .container{max-width:1100px;margin:0 auto;padding:20px var(--space-lg)}
 
-/* ===== HERO BENTO (ordinateur) ===== */
-.hero-bento{display:grid;grid-template-columns:5fr 4fr 3fr;grid-template-areas:"title photo photo" "wide wide product";grid-template-rows:minmax(340px,auto) 290px;gap:var(--space-md);padding:24px 0 40px;animation:fadeInRight 1s ease-out}
-.bento-card{border-radius:24px;overflow:hidden;position:relative;border:1px solid rgba(0,180,216,.2);transition:transform .3s,border-color .3s}
-.bento-card:hover{transform:translateY(-4px);border-color:var(--blue-neon)}
-.bento-card img{width:100%;height:100%;object-fit:cover;display:block}
-/* les images ne décident plus de la hauteur des cartes */
-.bento-photo img,.bento-wide img,.bento-product img{position:absolute;inset:0}
-.bento-title{grid-area:title;background:linear-gradient(135deg,#12202c,#0c141c);padding:var(--space-xl);display:flex;flex-direction:column;justify-content:space-between;gap:var(--space-lg)}
-.bento-title h1{font-size:3.2rem;letter-spacing:-1px;line-height:1.05;animation:slideInLeft 1s ease-out}
-.bento-title .subtitle{font-size:1.2rem;color:var(--blue-neon);font-weight:500;margin-top:var(--space-xs)}
-.punchline{margin-top:var(--space-md);color:var(--text-muted);font-size:1rem;max-width:32ch}
+/* ===== COUVERTURE (HERO) : nom géant contour + plein, visuel qui chevauche ===== */
+.hero{position:relative;padding:24px 0 56px;animation:fadeInRight 1s ease-out}
+.hero::before{content:'';position:absolute;left:50%;top:38%;width:70%;height:60%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(255,107,0,.16),rgba(0,180,216,.06) 55%,transparent 75%);filter:blur(30px);pointer-events:none;z-index:0}
+.hero-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:var(--space-md);flex-wrap:wrap}
+.avail{display:inline-flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border-radius:50px;background:var(--bg-card);border:1px solid rgba(0,180,216,.35);font-size:.9rem;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.avail-photo{width:32px;height:32px;border-radius:50%;flex-shrink:0}
+.avail-photo img{width:100%;height:100%;object-fit:cover;object-position:70% 15%;display:block}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--orange-neon);animation:pulse 2s infinite;flex-shrink:0}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,107,0,.6)}70%{box-shadow:0 0 0 10px rgba(255,107,0,0)}100%{box-shadow:0 0 0 0 rgba(255,107,0,0)}}
+.hero-tag{font-family:'Courier New',Courier,monospace;font-size:.85rem;color:var(--blue-neon);letter-spacing:1px}
+.hero-name{position:relative;z-index:1;margin-top:var(--space-xl);text-align:center;white-space:nowrap;text-transform:uppercase;font-weight:900;font-size:clamp(2.6rem,10.5vw,7.6rem);letter-spacing:-.04em;line-height:.95;animation:slideInLeft 1s ease-out}
+.hero-name .outline{color:transparent;-webkit-text-stroke:2px var(--blue-neon)}
+.hero-name .solid{color:var(--text-main)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(260px,420px) 1fr;gap:var(--space-lg);align-items:end;margin-top:calc(-1*clamp(20px,4.5vw,64px))}
+.hero-visual{aspect-ratio:4/5;border-radius:24px 24px 24px 80px;border:1px solid rgba(0,180,216,.4);box-shadow:0 0 60px rgba(255,107,0,.2),0 20px 50px rgba(0,0,0,.65);transition:transform .3s,border-color .3s}
+.hero-visual:hover{transform:translateY(-4px);border-color:var(--orange-neon)}
+.hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-left{padding-bottom:var(--space-lg)}
+.hero-role{font-size:1.5rem;font-weight:700;line-height:1.2}
+.hero-role span{color:var(--orange-neon)}
+.punchline{margin:var(--space-sm) 0 var(--space-lg);color:var(--text-muted);font-size:1rem;max-width:30ch}
 .cta-container{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-md)}
 .btn{flex:0 1 auto;padding:12px 26px;font-size:.9rem;font-weight:bold;text-align:center;text-decoration:none;border-radius:50px;cursor:pointer;transition:all .3s cubic-bezier(.25,.8,.25,1)}
 .btn-primary{background:var(--orange-neon);color:var(--bg-dark);border:2px solid var(--orange-neon);box-shadow:0 4px 15px rgba(255,107,0,.3)}
 .btn-primary:hover{background:var(--orange-glow);border-color:var(--orange-glow);box-shadow:0 0 25px var(--orange-glow);transform:translateY(-2px)}
 .btn-secondary{background:transparent;color:var(--orange-glow);border:2px solid var(--orange-neon)}
 .btn-secondary:hover{background:rgba(255,107,0,.1);box-shadow:0 0 15px rgba(255,107,0,.2);transform:translateY(-2px)}
-.bento-photo{grid-area:photo;border-radius:24px 24px 24px 80px}
-.bento-wide{grid-area:wide;border-radius:24px 80px 24px 24px}
-.bento-product{grid-area:product;background:var(--bg-card)}
+.hero-pills{display:flex;flex-direction:column;align-items:flex-end;gap:12px;padding-bottom:var(--space-lg)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:50px;border:1px solid rgba(0,180,216,.35);background:rgba(12,20,28,.75);color:var(--text-main);font-size:.9rem;font-weight:500;text-decoration:none;transition:all .3s}
+.pill b{color:var(--orange-neon);font-weight:700;transition:transform .3s}
+.pill:hover{border-color:var(--orange-neon);color:var(--orange-glow);transform:translateX(-4px)}
+.pill:hover b{transform:translate(2px,-2px)}
 @keyframes slideInLeft{from{opacity:0;transform:translateX(-50px)}to{opacity:1;transform:translateX(0)}}
 @keyframes fadeInRight{from{opacity:0;transform:translateX(50px)}to{opacity:1;transform:translateX(0)}}
 
@@ -147,24 +160,26 @@ header{position:fixed;top:0;left:0;width:100%;background:rgba(10,10,10,.9);backd
 .highlight-list strong{color:var(--blue-glow)}
 .skills-container{background:var(--bg-card);padding:var(--space-xl);border-radius:12px;border:1px solid rgba(0,180,216,.15);box-shadow:0 10px 25px rgba(0,0,0,.3);width:100%}
 .skills-container h3{text-align:center;font-size:1.1rem;margin-bottom:var(--space-lg);color:#fff;text-transform:uppercase;letter-spacing:1px}
-.skill-group{margin-bottom:var(--space-lg)}
-.skill-labels{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:var(--space-sm);font-weight:500;color:#e0e0e0}
-.progress-bar-bg{background:var(--blue-track);width:100%;height:8px;border-radius:4px;position:relative;overflow:hidden}
-.progress-bar-fill{background:var(--blue-neon);height:100%;border-radius:4px;box-shadow:0 0 10px rgba(0,180,216,.6);position:absolute;left:0;top:0;width:0;transition:width 2s cubic-bezier(.25,1,.5,1)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tool{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:rgba(15,23,42,.8);border:1px solid rgba(0,180,216,.2);transition:transform .3s,border-color .3s}
+.tool:hover{transform:translateY(-3px);border-color:var(--blue-neon)}
+.tool-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;font-family:'Courier New',Courier,monospace;font-weight:800;font-size:1rem;color:var(--blue-glow);background:rgba(0,180,216,.1);border:1.5px solid var(--blue-neon)}
+.tool-name{display:block;font-size:.9rem;font-weight:600;color:#fff;line-height:1.2}
+.tool-level{display:block;font-size:.75rem;color:var(--text-muted);margin-top:2px}
+.tool.expert:hover{border-color:var(--orange-neon)}
+.tool.expert .tool-icon{color:var(--orange-glow);background:rgba(255,107,0,.1);border-color:var(--orange-neon)}
+.tool.expert .tool-level{color:var(--orange-glow)}
+.soft-skills-grid{display:flex;flex-wrap:wrap;gap:12px}
+.soft-chip{display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:50px;background:rgba(15,23,42,.8);border:1px solid rgba(0,229,255,.25);color:#fff;font-size:.95rem;font-weight:500;transition:transform .3s,border-color .3s}
+.soft-chip b{font-family:'Courier New',Courier,monospace;font-size:.75rem;color:var(--orange-neon)}
+.soft-chip:hover{border-color:var(--orange-neon);transform:translateY(-2px)}
 .soft-skills-container{margin-top:var(--space-xl);background:var(--bg-card);padding:var(--space-xl);border-radius:12px;border:1px solid rgba(0,180,216,.15);box-shadow:0 10px 25px rgba(0,0,0,.3)}
 .soft-skills-container h3{font-size:1.1rem;margin-bottom:var(--space-lg);color:#fff;text-transform:uppercase;letter-spacing:1px}
-.soft-skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-md)}
-.soft-skill-item{display:flex;justify-content:space-between;align-items:center;padding:var(--space-md);background:rgba(15,23,42,.8);border:1px solid rgba(0,229,255,.25);border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.soft-skill-item span{font-size:.95rem;color:#fff;font-weight:500}
-.stars-wrapper{display:flex;gap:var(--space-xs);font-size:1.2rem}
-.star-filled{color:#00e5ff;text-shadow:0 0 8px rgba(0,229,255,.8)}
 .certif-card{margin-top:var(--space-xl);background:var(--bg-card);border:1px solid rgba(0,180,216,.25);border-radius:12px;padding:var(--space-xl);transition:border-color .3s,transform .3s}
 .certif-card:hover{border-color:var(--blue-neon);transform:translateY(-3px)}
 .certif-badge{display:inline-block;font-size:.75rem;color:var(--blue-neon);font-weight:bold;text-transform:uppercase;letter-spacing:1px;margin-bottom:var(--space-sm)}
 .certif-content{display:flex;gap:var(--space-xl);align-items:center;justify-content:space-between;margin-bottom:var(--space-lg)}
-/* le certificat UXY est aligné sous celui d'Orange (même mise en page, taille inchangée) */
 .certif-content1{display:flex;gap:var(--space-xl);align-items:center;justify-content:space-between}
-
 .certif-text h4{color:#fff;font-size:1.3rem;margin-bottom:var(--space-sm)}
 .certif-text p{color:var(--text-muted);font-size:1rem;margin:0}
 .certif-img-wrapper,.certif-img-wrapper2{flex-shrink:0;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:transform .3s,border-color .3s}
@@ -203,14 +218,15 @@ textarea.form-control{resize:vertical;min-height:120px}
 .hamburger{display:block}
 .nav-links{position:fixed;right:-100%;top:70px;flex-direction:column;background:rgba(10,10,10,.95);width:100%;height:calc(100vh - 70px);text-align:center;gap:40px;padding-top:50px;margin:0;transition:.3s;backdrop-filter:blur(15px);border-top:1px solid rgba(255,255,255,.05)}
 .nav-links.active{right:0}
-.hero-bento{display:flex;flex-direction:column;gap:var(--space-lg);padding:20px 0}
-.bento-title{background:transparent;padding:0;border:none;text-align:center;gap:var(--space-md)}
-.bento-title h1{font-size:2.5rem;margin-bottom:var(--space-xs)}
-.bento-title .subtitle{font-size:1.2rem;margin-bottom:var(--space-sm)}
-.punchline{text-align:center;max-width:none;margin-top:var(--space-sm)}
-.bento-photo{height:380px;border-radius:20px;border:1px solid rgba(0,180,216,.2)}
-.bento-wide,.bento-product{display:none!important}
-.cta-container{margin-top:var(--space-md);justify-content:center}
+.hero-top{justify-content:center}
+.hero-tag{display:none}
+.hero-grid{grid-template-columns:1fr;gap:var(--space-lg);margin-top:calc(-1*clamp(14px,5vw,30px))}
+.hero-visual{order:1;width:100%;max-width:380px;justify-self:center}
+.hero-left{order:2;text-align:center;padding-bottom:0}
+.punchline{margin-left:auto;margin-right:auto;max-width:none}
+.cta-container{justify-content:center}
+.hero-pills{order:3;flex-direction:row;flex-wrap:wrap;justify-content:center;padding-bottom:0}
+.pill:hover{transform:translateY(-2px)}
 .about-grid{grid-template-columns:1fr;gap:var(--space-xl)}
 .highlight-list li{text-align:left}
 .certif-content,.certif-content1{flex-direction:column;align-items:flex-start}
@@ -221,6 +237,7 @@ textarea.form-control{resize:vertical;min-height:120px}
 .cv-info{flex-direction:column;gap:var(--space-sm)}
 .cv-download-btn{width:100%;justify-content:center}
 .modal{padding:var(--space-lg)}
+.hero-name .outline{-webkit-text-stroke:1.5px var(--blue-neon)}
 }
 @media (max-width:480px){.slide-card-3d{width:150px;height:230px;margin-left:-75px;margin-top:-115px}}
 .hamburger.active .bar:nth-child(2){opacity:0}
@@ -234,7 +251,7 @@ textarea.form-control{resize:vertical;min-height:120px}
 <nav class="navbar" aria-label="Navigation principale">
 <a href="#" class="logo">Josy<span>Ratovo</span></a>
 <ul class="nav-links" id="nav-links">
-<li><a href="#projets-preview">Mes Projets</a></li>
+<li><a href="#projets-preview">Mes Projets<span class="count">[2]</span></a></li>
 <li><a href="#qui-suis-je">Qui suis-je</a></li>
 <li><a href="oeuvres.html">Mes Œuvres</a></li>
 <li><a href="#contact">Contact</a></li>
@@ -254,44 +271,46 @@ textarea.form-control{resize:vertical;min-height:120px}
 <span class="info-btn" aria-hidden="true">i</span>
 <h2 id="info-modal-title">À propos de ce portfolio</h2>
 </div>
-<p>J'ai créé ce portfolio avec l'aide de l'IA. Mes idées, mes créations et mes choix restent les miens. Claude m'a aidé à rédiger mes textes en français, à écrire et corriger le code du site, et à trouver des informations dont j'avais besoin.</p>
-<p>J'ai relu chaque texte avant de le publier, testé le code, et vérifié que le résultat correspondait à ce que je voulais dire. Je sais que l'IA peut se tromper, c'est pourquoi la décision finale m'appartient toujours.</p>
-<p>J'assume l'entière responsabilité du contenu, de son exactitude et de sa présentation. Je le précise par souci de transparence envers mes visiteurs et mes futurs clients.</p>
+
 </div>
 </div>
 
 <main class="container">
 
-<!-- SECTION 1 : HERO BENTO -->
-<section class="hero-bento">
-<div class="bento-card bento-title">
-<div>
-<h1>Josy Ratovo</h1>
-<div class="subtitle">Créateur Multimédia</div>
-<p class="punchline">"Donner vie aux idées à travers le visuel."</p>
+<!-- SECTION 1 : COUVERTURE (HERO) -->
+<section class="hero" aria-label="Présentation">
+<div class="hero-top">
+<div class="avail">
+<span class="avail-photo img-wrapper skeleton" style="border-radius:50%"><img src="who.jpg" alt="Josy Ratovo" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"></span>
+
+
 </div>
+<span class="hero-tag">[ about-me ]</span>
+</div>
+
+<h1 class="hero-name"><span class="outline">Josy</span> <span class="solid">Ratovo</span></h1>
+
+<div class="hero-grid">
+<div class="hero-left">
+<h2 class="hero-role">Créateur <span>Multimédia</span></h2>
+<p class="punchline">"Donner vie aux idées à travers le visuel."</p>
 <div class="cta-container">
 <a href="oeuvres.html" class="btn btn-primary">Voir mes œuvres</a>
 <a href="#contact" class="btn btn-secondary">Contact</a>
 </div>
 </div>
 
-<!-- Photo principale : inchangée -->
-<div class="bento-card bento-photo img-wrapper skeleton">
-<img src="image/Picsart_26-07-13_17-01-25-362.png" alt="Josy Ratovo, créateur multimédia, designer graphique et monteur vidéo" style="object-position:70% 50%" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
+<div class="hero-visual img-wrapper skeleton">
+<img src="image/travail-illustration-josy-ratovo.png" alt="Travail d'illustration de Josy Ratovo, créateur multimédia et designer graphique" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
 <div class="protection-overlay"></div>
 </div>
 
-<!-- Couverture "PORTFOLIO" (interface de création) -->
-<div class="bento-card bento-wide img-wrapper skeleton">
-<img src="image/couverture-portfolio-1.png" alt="Couverture du portfolio de Josy Ratovo, interface de création" style="object-position:center 42%" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
-<div class="protection-overlay"></div>
-</div>
-
-<!-- Image du blog / interface vidéo -->
-<div class="bento-card bento-product img-wrapper skeleton">
-<img src="image/blog.jpg" alt="Interface de montage vidéo, blog de Josy Ratovo" style="object-position:center" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
-<div class="protection-overlay"></div>
+<nav class="hero-pills" aria-label="Accès rapides">
+<a href="oeuvres.html" class="pill">Mes œuvres <b>↗</b></a>
+<a href="#projets-preview" class="pill">Mes projets <b>↗</b></a>
+<a href="#qui-suis-je" class="pill">Qui suis-je <b>↗</b></a>
+<a href="https://wa.me/261330128699" target="_blank" rel="noopener" class="pill">WhatsApp <b>↗</b></a>
+</nav>
 </div>
 </section>
 
@@ -337,30 +356,7 @@ textarea.form-control{resize:vertical;min-height:120px}
 </div>
 </section>
 
-<!-- CERTIFICATIONS -->
-<div class="certif-card">
-<div class="certif-badge">Certification</div>
-<div class="certif-content">
-<div class="certif-text">
-<h4>Formation Design & Création Visuelle</h4>
-<p>Délivrée par <strong>Orange Digital Center</strong> — Formation intensive.</p>
-</div>
-<div class="certif-img-wrapper img-wrapper skeleton">
-<img src="image/orange.jpg" alt="Attestation de formation Design et Création Visuelle, Orange Digital Center" class="certif-img" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
-<div class="protection-overlay"></div>
-</div>
-</div>
-<div class="certif-content1">
-<div class="certif-text">
-<h4>Certificat d'achèvement</h4>
-<p>Délivrée par <strong>UXY</strong></p>
-</div>
-<div class="certif-img-wrapper2 img-wrapper skeleton">
-<img src="image/certifUI.png" alt="Certificat d'achèvement UI/UX délivré par UXY" class="certif-img" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
-<div class="protection-overlay"></div>
-</div>
-</div>
-</div>
+
 
 <!-- SECTION 3 : QUI SUIS-JE -->
 <section id="qui-suis-je" class="about-section fade-in-section">
@@ -377,24 +373,26 @@ textarea.form-control{resize:vertical;min-height:120px}
 </div>
 <div class="skills-container">
 <h3>Logiciels & Outils</h3>
-<div class="skill-group"><div class="skill-labels"><span>Photoshop</span><span>83%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-percent="83%"></div></div></div>
-<div class="skill-group"><div class="skill-labels"><span>Illustrator</span><span>70%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-percent="70%"></div></div></div>
-<div class="skill-group"><div class="skill-labels"><span>Premiere Pro</span><span>72%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-percent="72%"></div></div></div>
-<div class="skill-group"><div class="skill-labels"><span>CapCut</span><span>90%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-percent="90%"></div></div></div>
-<div class="skill-group"><div class="skill-labels"><span>Lightroom</span><span>65%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-percent="65%"></div></div></div>
-<div class="skill-group"><div class="skill-labels"><span>After Effects</span><span>53%</span></div><div class="progress-bar-bg"><div class="progress-bar-fill" data-percent="53%"></div></div></div>
+<div class="tools-grid">
+<div class="tool expert"><span class="tool-icon">Cc</span><div><span class="tool-name">CapCut</span><span class="tool-level">Expert</span></div></div>
+<div class="tool"><span class="tool-icon">Ps</span><div><span class="tool-name">Photoshop</span><span class="tool-level">Avancé</span></div></div>
+<div class="tool"><span class="tool-icon">Pr</span><div><span class="tool-name">Premiere Pro</span><span class="tool-level">Avancé</span></div></div>
+<div class="tool"><span class="tool-icon">Ai</span><div><span class="tool-name">Illustrator</span><span class="tool-level">Intermédiaire</span></div></div>
+<div class="tool"><span class="tool-icon">Lr</span><div><span class="tool-name">Lightroom</span><span class="tool-level">Intermédiaire</span></div></div>
+<div class="tool"><span class="tool-icon">Ae</span><div><span class="tool-name">After Effects</span><span class="tool-level">En progression</span></div></div>
+</div>
 </div>
 </div>
 
 <div class="soft-skills-container">
 <h3>Aptitudes & Atouts</h3>
 <div class="soft-skills-grid">
-<div class="soft-skill-item"><span>Esprit d'analyse</span><div class="stars-wrapper"><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span></div></div>
-<div class="soft-skill-item"><span>Persévérance</span><div class="stars-wrapper"><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span></div></div>
-<div class="soft-skill-item"><span>Créativité</span><div class="stars-wrapper"><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span></div></div>
-<div class="soft-skill-item"><span>Autonomie</span><div class="stars-wrapper"><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span></div></div>
-<div class="soft-skill-item"><span>Travail en équipe</span><div class="stars-wrapper"><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span></div></div>
-<div class="soft-skill-item"><span>Sens du détail</span><div class="stars-wrapper"><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span><span class="star-filled">★</span></div></div>
+<span class="soft-chip"><b>01</b>Esprit d'analyse</span>
+<span class="soft-chip"><b>02</b>Persévérance</span>
+<span class="soft-chip"><b>03</b>Créativité</span>
+<span class="soft-chip"><b>04</b>Autonomie</span>
+<span class="soft-chip"><b>05</b>Sens du détail</span>
+<span class="soft-chip"><b>06</b>Travail en équipe</span>
 </div>
 </div>
 </section>
@@ -513,13 +511,10 @@ setInterval(()=>{active3DIndex=(active3DIndex+1)%total3DCards;update3DCarousel()
 // Animations au scroll
 const sectionObserver=new IntersectionObserver(entries=>{
 entries.forEach(entry=>{
-const isAbout=entry.target.id==='qui-suis-je';
 if(entry.isIntersecting){
 entry.target.classList.add('visible');
-if(isAbout)entry.target.querySelectorAll('.progress-bar-fill').forEach(b=>b.style.width=b.getAttribute('data-percent'));
 }else{
 entry.target.classList.remove('visible');
-if(isAbout)entry.target.querySelectorAll('.progress-bar-fill').forEach(b=>b.style.width='0%');
 }
 });
 },{threshold:.1,rootMargin:"0px 0px -50px 0px"});
