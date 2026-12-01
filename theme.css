@@ -1,0 +1,136 @@
+/* =========================================================
+   theme.css : mode clair + corrections mobiles (toutes les pages)
+   Charger dans le <head> de chaque page, après le <style> de la page.
+   ========================================================= */
+
+/* ---------- 1. Couleurs du mode clair ---------- */
+html[data-theme="light"]{ 
+--bg-dark:#f4f7fb;--bg:#f4f7fb;
+--card-bg:#ffffff;--card:#ffffff;
+--text-main:#0a1620;--text:#0a1620;
+--text-muted:#4a5d73;--muted:#4a5d73;
+--nav-bg:#ffffff;
+--blue-neon:#0089a8;--blue:#0089a8;--blue-glow:#006f8a;
+--blue-btn:#0a435c;--blue-hover:#0d5575;
+--line:rgba(10,22,32,.1);
+color-scheme:light;
+}
+html[data-theme="light"] body{background:var(--bg-dark);color:var(--text-main)}
+html[data-theme="light"] p,
+html[data-theme="light"] li{color:#2b3a4a}
+
+/* Titres et textes qui étaient en blanc fixe */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] .video-title,
+html[data-theme="light"] .lightbox-title,
+html[data-theme="light"] .tool-name,
+html[data-theme="light"] .plan h4,
+html[data-theme="light"] .plan li span,
+html[data-theme="light"] .faq summary,
+html[data-theme="light"] .option strong,
+html[data-theme="light"] .soft-chip,
+html[data-theme="light"] .filter-chip,
+html[data-theme="light"] .share-label,
+html[data-theme="light"] .form-control{color:var(--text-main)}
+html[data-theme="light"] .logo,
+html[data-theme="light"] .works-nav a,
+html[data-theme="light"] .nav-main a,
+html[data-theme="light"] .nav-links a{color:#2b3a4a}
+html[data-theme="light"] .works-nav a:hover,
+html[data-theme="light"] .works-nav a.active,
+html[data-theme="light"] .nav-links a:hover{color:#0089a8;background:rgba(0,137,168,.1)}
+html[data-theme="light"] .nav-main a:hover{color:#0a0a0a;background:rgba(0,0,0,.05)}
+html[data-theme="light"] .nav-main a.active{color:#0a0a0a}
+html[data-theme="light"] .nav-main a.hl{color:#d95800}
+
+/* Fonds des blocs */
+html[data-theme="light"] header,
+html[data-theme="light"] .header-nav,
+html[data-theme="light"] .nav-main{background:rgba(255,255,255,.95)}
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .video-card,
+html[data-theme="light"] .card,
+html[data-theme="light"] .offer-box,
+html[data-theme="light"] .plan,
+html[data-theme="light"] .tool,
+html[data-theme="light"] .soft-chip,
+html[data-theme="light"] .option,
+html[data-theme="light"] .skills-container,
+html[data-theme="light"] .soft-skills-container,
+html[data-theme="light"] .certif-card,
+html[data-theme="light"] .cv-container,
+html[data-theme="light"] .contact-form,
+html[data-theme="light"] .modal,
+html[data-theme="light"] .faq details,
+html[data-theme="light"] .lightbox-text,
+html[data-theme="light"] .toc,
+html[data-theme="light"] .pn a,
+html[data-theme="light"] .search input,
+html[data-theme="light"] .filter-chip,
+html[data-theme="light"] .share-label,
+html[data-theme="light"] .card-desc-preview,
+html[data-theme="light"] .body{
+background:#ffffff;
+border-color:var(--line);
+box-shadow:0 8px 24px rgba(10,22,32,.07);
+}
+html[data-theme="light"] .objective-content{background:linear-gradient(135deg,#ffffff,#eaf1f8)!important;border-color:rgba(0,137,168,.25)!important}
+html[data-theme="light"] .hero::before{opacity:.5}
+html[data-theme="light"] .accordion-content{background:rgba(10,22,32,.03)}
+html[data-theme="light"] .form-control{background:#fff;border-color:rgba(10,22,32,.18)}
+html[data-theme="light"] .filter-chip:hover,
+html[data-theme="light"] .filter-chip.active{color:#0a0a0a}
+html[data-theme="light"] .pill{background:rgba(255,255,255,.92);color:var(--text-main)}
+html[data-theme="light"] .avail{background:#fff;color:var(--text-main)}
+html[data-theme="light"] .modal-close{background:rgba(10,22,32,.06);color:var(--text-main)}
+html[data-theme="light"] .cv-text p{color:#5b6b7d}
+html[data-theme="light"] .share-circle{box-shadow:0 4px 14px rgba(10,22,32,.2)}
+
+/* ---------- 2. Bouton mode clair / sombre ---------- */
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--blue-neon);background:transparent;color:var(--blue-neon);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;transition:background-color .3s,color .3s,transform .2s}
+.theme-toggle:hover{background:var(--blue-neon);color:#070a0e;transform:translateY(-1px)}
+.theme-toggle:focus-visible{outline:2px solid var(--blue-glow);outline-offset:3px}
+html[data-theme="light"] .theme-toggle:hover{color:#fff}
+
+/* ---------- 3. Corrections responsives ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+img{max-width:100%}
+iframe{max-width:100%}
+
+@media (max-width:900px){
+/* Le bouton, dans la barre du bas, devient une icône comme les autres */
+.nav-main .theme-toggle,
+.works-nav .theme-toggle{border:none;width:auto;height:auto;background:none;color:var(--muted);flex-direction:column;gap:4px;font-size:.7rem;padding:6px 10px;border-radius:14px;font-family:inherit}
+.nav-main .theme-toggle i,
+.works-nav .theme-toggle i{font-size:1.1rem}
+html[data-theme="light"] .nav-main .theme-toggle,
+html[data-theme="light"] .works-nav .theme-toggle{color:#2b3a4a}
+}
+
+@media (max-width:600px){
+/* Textes trop grands sur petit écran */
+.hero-name{white-space:normal;font-size:2.4rem;line-height:1}
+.hero-hook{font-size:1.9rem}
+.hero h1{font-size:30px}
+.page-hero h1{font-size:2.5rem}
+.section-title{font-size:1.7rem}
+.plan-price{font-size:1.8rem}
+.lead,.punchline{font-size:1rem}
+
+/* Cartes et blocs sur une colonne */
+.offer-cols,.plans,.projects-grid,.about-grid{grid-template-columns:1fr!important}
+.offer-box,.plan,.project-info,.contact-form,.objective-content,.skills-container,.soft-skills-container{padding:20px}
+.contact-form{width:100%}
+.hero-grid{grid-template-columns:1fr}
+
+/* Boutons qui ne débordent pas */
+.cta-container{flex-direction:column;align-items:stretch}
+.btn{text-align:center}
+
+/* Le menu du bas ne doit pas cacher le contenu */
+.share-widget{bottom:96px;right:14px}
+.lightbox-title{font-size:1rem}
+}
