@@ -1,35 +1,27 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-TQ2EWFFFQJ"></script>
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-TQ2EWFFFQJ');
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<!-- ===== SEO ===== -->
-<title>Blog | Design, montage et IA — Josy Ratovo</title>
-<meta name="description" content="Le blog de Josy Ratovo : conseils et réflexions sur le design graphique, le montage vidéo, l'intelligence artificielle.">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- ===== SEO : remplacez l'URL si votre domaine est différent ===== -->
+<title>Mes Vidéos | Publicités, réels et color grading — Josy Ratovo</title>
+<meta name="description" content="Vidéos de Josy Ratovo : publicités, motion design, réels pour Reels et TikTok, et color grading. Montage réalisé sur CapCut et Premiere Pro.">
+<meta name="author" content="Josy Ratovo">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#070a0e">
-<link rel="canonical" href="https://portfolio-josy-ratovo.vercel.app/blog.html">
+<link rel="canonical" href="https://rajosyportfolio.netlify.app/vid%C3%A9o.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Josy Ratovo">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Blog | Design, montage et IA — Josy Ratovo">
-<meta property="og:description" content="Conseils et réflexions sur le design, le montage vidéo et l'IA.">
-<meta property="og:url" content="https://portfolio-josy-ratovo.vercel.app/blog.html">
-<meta property="og:image" content="https://portfolio-josy-ratovo.vercel.app/image/blog.jpg">
+<meta property="og:title" content="Mes Vidéos | Publicités, réels et color grading — Josy Ratovo">
+<meta property="og:description" content="Découvre mes vidéos, publicités, réels et travaux de color grading.">
+<meta property="og:url" content="https://rajosyportfolio.netlify.app/vid%C3%A9o.html">
+<meta property="og:image" content="https://rajosyportfolio.netlify.app/image/AFFICHE%20GRAND.png">
+<meta property="og:image:alt" content="Vidéos de Josy Ratovo">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Blog","name":"Blog de Josy Ratovo","url":"https://portfolio-josy-ratovo.vercel.app/blog.html","inLanguage":"fr","author":{"@type":"Person","name":"Josy Ratovo"}}
-</script>
+<meta name="twitter:title" content="Mes Vidéos — Josy Ratovo">
+<meta name="twitter:description" content="Publicités, réels et color grading.">
 <!-- ===== Fin SEO ===== -->
 
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -50,11 +42,10 @@ gtag('config','G-TQ2EWFFFQJ');
 --text:#fff;
 --muted:#9fb3c8;
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-user-drag:none}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);padding:0 24px 80px;min-height:100vh;overflow-x:hidden;letter-spacing:-.01em;line-height:1.55}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--blue-glow);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ===== Menu ordinateur ===== */
 .topbar{position:sticky;top:0;z-index:1000;margin:0 -24px;background:rgba(7,10,14,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -71,88 +62,55 @@ a{color:inherit}
 .count-tag{font-family:'Courier New',Courier,monospace;font-size:.8rem;color:var(--blue);letter-spacing:1px;white-space:nowrap}
 
 /* ===== Titre de page ===== */
-.wrap{max-width:1200px;margin:0 auto}
-.hero{padding:64px 0 28px}
+.page-hero{max-width:1200px;margin:0 auto;padding:64px 0 32px}
 .eyebrow{font-family:'Courier New',Courier,monospace;color:var(--blue);font-size:.85rem;letter-spacing:1px;margin-bottom:14px}
-.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
-.hero h1 span{color:var(--orange)}
+.page-hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;letter-spacing:-.05em;line-height:.98}
+.page-hero h1 span{color:var(--orange)}
 .lead{margin-top:20px;font-size:1.1rem;line-height:1.6;color:var(--muted);max-width:52ch}
 
-/* ===== Recherche et filtres ===== */
-.toolbar{display:flex;flex-direction:column;gap:14px;margin-bottom:12px}
-.search{position:relative;display:block;width:100%;max-width:520px}
-.search i{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.search input{width:100%;height:50px;background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:999px;color:#fff;padding:0 20px 0 46px;font-size:16px}
-.search input:focus{outline:none;border-color:var(--blue-glow);box-shadow:0 0 0 3px rgba(0,180,216,.2)}
-.filters{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 24px}
-.filter-chip{display:flex;align-items:center;gap:8px;min-height:44px;background:var(--card);color:#fff;border:1px solid var(--line);padding:10px 20px;font-size:.9rem;font-weight:600;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;flex-shrink:0}
+/* ===== Filtres ===== */
+.filter-scroll-wrapper{max-width:1200px;margin:0 auto}
+.filter-scroll-container{display:flex;gap:10px;overflow-x:auto;padding:4px 0 28px;scrollbar-width:none}
+.filter-scroll-container::-webkit-scrollbar{display:none}
+.filter-chip{display:flex;align-items:center;gap:8px;flex-shrink:0;background:var(--card);color:#fff;border:1px solid var(--line);padding:10px 20px;font-size:.9rem;font-weight:600;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
 .filter-chip:hover{border-color:rgba(255,107,0,.5)}
 .filter-chip.active{background:var(--orange);border-color:var(--orange);color:#0a0a0a}
-.filter-chip small{opacity:.7;font-weight:700}
-.filter-chip.dim{opacity:.5}
-.filter-chip.dim.active{opacity:1}
-.count{color:var(--muted);font-size:.92rem;margin:4px 0 22px;min-height:20px}
 
-/* ===== Grille d'articles ===== */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:24px;padding-bottom:40px}
-.card{--c:#94a3b8;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px;text-decoration:none;animation:rise .6s ease both;transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-4px);border-color:var(--c)}
-.thumb{position:relative;aspect-ratio:16/10;border-radius:16px;background:linear-gradient(135deg,#12202c,#0c141c);display:flex;justify-content:center;align-items:center;overflow:hidden}
-.thumb>img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .thumb>img{transform:scale(1.05)}
-.thumb>i{font-size:54px;color:var(--c);opacity:.4}
-.chip{position:absolute;top:12px;left:12px;background:rgba(7,10,14,.78);backdrop-filter:blur(4px);color:var(--c);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12)}
-.body{display:flex;flex-direction:column;flex:1;padding:18px 8px 8px}
-.body h2{font-size:1.15rem;font-weight:700;letter-spacing:-.03em;line-height:1.25;margin-bottom:10px}
-.body p{color:var(--muted);font-size:.94rem;line-height:1.55;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.foot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;color:#7d8fa3;font-size:.84rem;padding-top:14px;border-top:1px solid var(--line)}
+/* ===== Grille ===== */
+.works-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding-bottom:40px}
+.video-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;display:flex;flex-direction:column;animation:pop .5s ease both;transition:transform .3s,border-color .3s}
+.video-card:hover{transform:translateY(-4px);border-color:rgba(0,180,216,.35)}
+@keyframes pop{from{opacity:0;transform:translateY(25px) scale(.96)}to{opacity:1;transform:none}}
+.thumb{position:relative;width:100%;height:240px;border-radius:16px;overflow:hidden;background:#000;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s;pointer-events:none}
+.video-card:hover .thumb img{transform:scale(1.05)}
+.play-icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--orange);color:#0a0a0a;display:flex;justify-content:center;align-items:center;font-size:20px;padding-left:4px;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:transform .3s}
+.thumb:hover .play-icon{transform:translate(-50%,-50%) scale(1.12)}
+.badge{position:absolute;top:12px;left:12px;background:rgba(7,10,14,.75);backdrop-filter:blur(4px);padding:5px 12px;border-radius:999px;font-size:.75rem;font-weight:600;border:1px solid rgba(255,255,255,.15);z-index:2}
+.video-title{font-size:1.1rem;font-weight:700;letter-spacing:-.03em;line-height:1.25;margin:16px 6px 14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-divider{height:1px;background:var(--line);margin:auto 6px 12px}
+.card-actions{display:flex;justify-content:space-between;align-items:center;padding:0 6px 4px}
+.heart{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.heart button{background:none;border:none;color:var(--orange);font-size:22px;cursor:pointer;display:flex;transition:transform .2s}
+.heart:hover button{transform:scale(1.15)}
+.heart.unliked button{color:var(--muted)}
+.heart-count{font-size:.85rem;font-weight:600;color:var(--muted);pointer-events:none}
+.details-btn{background:var(--blue);color:#06141b;border:none;padding:10px 22px;font-size:.9rem;font-weight:700;border-radius:999px;cursor:pointer;transition:background .2s,transform .2s}
+.details-btn:hover{background:var(--blue-glow);transform:translateY(-1px)}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
-.empty p{margin-bottom:16px}
-.reset{background:var(--orange);color:#0a0a0a;border:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:.92rem;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
-.sk{min-height:340px;border-radius:24px;background:linear-gradient(90deg,#121e2b 25%,#1c2d3d 50%,#121e2b 75%);background-size:200% 100%;animation:sk 1.4s infinite}
-@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
-@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
 
-/* ===== Article ===== */
-.article{max-width:780px;margin:0 auto;padding-top:56px;animation:rise .7s ease both}
-.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);margin-bottom:22px}
-.crumbs a{color:var(--blue-glow);text-decoration:none;padding:6px 2px}
-.crumbs i{font-size:9px;opacity:.6}
-.back{display:inline-flex;align-items:center;gap:8px;color:var(--blue-glow);text-decoration:none;font-weight:600;font-size:.92rem;margin-bottom:20px}
-.cover{width:100%;height:340px;border-radius:24px;overflow:hidden;background:var(--card);margin-bottom:30px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.cover img{width:100%;height:100%;object-fit:cover}
-.tag{--c:#94a3b8;display:inline-block;background:var(--c);color:#070a0e;font-size:.75rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
-.article h1{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:18px}
-.meta{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:.92rem;padding-bottom:22px;margin-bottom:30px;border-bottom:1px solid var(--line)}
-.meta i{color:var(--orange);margin-right:6px}
-.toc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;margin-bottom:32px}
-.toc summary{cursor:pointer;font-weight:700;font-size:.98rem;min-height:28px;display:flex;align-items:center;gap:8px}
-.toc ol{margin:12px 0 4px 22px;color:var(--muted)}
-.toc li{padding:5px 0}
-.toc a{color:#cbd5e0;text-decoration:none}
-.toc a:hover{color:var(--blue-glow)}
-.content h2{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:48px 0 18px;padding-left:16px;border-left:4px solid var(--blue);color:var(--blue-glow);scroll-margin-top:90px}
-.content p{line-height:1.8;color:#cbd5e0;margin-bottom:20px;font-size:1.05rem}
-.content ul{list-style:none;margin:8px 0}
-.content li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:14px;padding:14px 18px;margin-bottom:12px;line-height:1.7;color:#cbd5e0;font-size:1rem}
-.content strong{color:#fff}
-.share-mini{display:flex;justify-content:center;margin-top:24px}
-.share-mini button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:var(--card);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s,border-color .2s,color .2s}
-.share-mini button:hover{border-color:var(--blue-glow);color:var(--blue-glow);transform:translateY(-2px)}
-.cta{display:flex;justify-content:center;margin-top:30px}
-.cta a{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#0a0a0a;text-decoration:none;font-weight:700;padding:14px 30px;border-radius:999px;transition:transform .2s,box-shadow .2s;box-shadow:0 6px 18px rgba(255,107,0,.35)}
-.cta a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,107,0,.5)}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:52px}
-.pn a{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-decoration:none;transition:border-color .2s,transform .2s}
-.pn a:hover{border-color:var(--blue-glow);transform:translateY(-3px)}
-.pn small{color:var(--blue-glow);font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px}
-.pn b{font-size:1rem;line-height:1.4}
-.pn .r{text-align:right}
-.all{display:flex;justify-content:center;margin-top:28px}
-.all a{color:var(--blue-glow);text-decoration:none;font-weight:600;padding:10px 16px}
+/* ===== Lecteur ===== */
+.player-modal{position:fixed;inset:0;background:rgba(7,10,14,.95);z-index:2000;display:flex;justify-content:center;align-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;padding:20px}
+.player-modal.show{opacity:1;visibility:visible}
+.player-box{width:min(92vw,960px);aspect-ratio:16/9;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.8)}
+.player-box.vertical{width:auto;height:min(85vh,760px);aspect-ratio:9/16;max-width:92vw}
+.player-box iframe{width:100%;height:100%;border:0;display:block}
+.player-close{position:absolute;top:20px;right:28px;font-size:32px;cursor:pointer;transition:color .2s;color:var(--text)}
+.player-close:hover{color:var(--orange)}
 
 /* ===== Partage ===== */
-.share-widget{position:fixed;bottom:30px;right:30px;z-index:1500;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.share-widget{position:fixed;bottom:30px;right:30px;z-index:1500;display:flex;flex-direction:column;align-items:flex-end;gap:12px;transition:opacity .3s}
+.player-modal.show~.share-widget{opacity:0;visibility:hidden}
 .share-fab{width:56px;height:56px;border-radius:50%;border:none;background:var(--orange);color:#fff;font-size:20px;cursor:pointer;display:flex;justify-content:center;align-items:center;box-shadow:0 6px 20px rgba(255,107,0,.4);transition:transform .3s,background .3s}
 .share-fab:hover{transform:scale(1.08)}
 .share-widget.open .share-fab{background:#b84a00}
@@ -165,12 +123,6 @@ a{color:inherit}
 .share-toast{position:absolute;right:70px;bottom:14px;background:var(--card);border:1px solid var(--orange);padding:9px 14px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
 .share-toast.show{opacity:1}
 
-/* Barre de progression de lecture */
-.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--orange),var(--blue-glow));z-index:3000}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-
 /* ===== Mobile : menu en bas ===== */
 @media (max-width:900px){
 body{padding:0 16px 110px}
@@ -182,17 +134,10 @@ body{padding:0 16px 110px}
 .nav-main a i{font-size:1.1rem}
 .nav-main a.active{background:none;color:var(--orange)}
 .nav-main a:hover{background:none}
-.hero{padding:40px 0 16px}
+.page-hero{padding:40px 0 20px}
 .lead{font-size:1rem}
-.toolbar{position:static}
-.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:18px}
-.filters::-webkit-scrollbar{display:none}
-.grid{grid-template-columns:1fr;gap:20px}
-.cover{height:210px;border-radius:20px}
-.article h1{font-size:2rem}
-.content h2{font-size:1.3rem}
-.pn{grid-template-columns:1fr}
-.pn .r{text-align:left}
+.works-grid{grid-template-columns:1fr;gap:20px}
+.thumb{height:210px}
 .share-widget{bottom:96px;right:16px}
 .share-fab{width:50px;height:50px;font-size:18px}
 .share-toast{right:64px;bottom:11px}
@@ -201,39 +146,42 @@ body{padding:0 16px 110px}
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
 </head>
-<body>
-<div class="progress" id="progress"></div>
+<body oncontextmenu="return false;">
 
 <header class="topbar">
 <div class="topbar-inner">
 <a href="index.html" class="logo" title="Retour à l'accueil">Josy<span>Ratovo</span></a>
 <nav class="nav-main" aria-label="Navigation principale">
 <a href="oeuvres.html"><i class="fas fa-image"></i>Image</a>
-<a href="vidéo.html"><i class="fas fa-video"></i>Vidéo</a>
-<a href="blog.html" class="active" aria-current="page"><i class="fas fa-blog"></i>Blog</a>
+<a href="#" class="active" aria-current="page"><i class="fas fa-video"></i>Vidéo</a>
+<a href="blog.html"><i class="fas fa-blog"></i>Blog</a>
 <a href="index.html#contact" class="hl"><i class="fas fa-envelope"></i>Contact</a>
 </nav>
-<span class="count-tag" id="count-tag"></span>
+<span class="count-tag" id="count"></span>
 </div>
 </header>
 
-<main class="wrap">
-<section id="listView">
-<div class="hero">
-<p class="eyebrow">[ Idées &amp; conseils ]</p>
-<h1>Le <span>blog</span></h1>
-<p class="lead">Design, montage, intelligence artificielle : ce que j'apprends en créant, partagé simplement.</p>
-</div>
-<div class="toolbar">
-<label class="search"><i class="fas fa-search" aria-hidden="true"></i><input id="q" type="search" placeholder="Rechercher un article…" aria-label="Rechercher un article" autocomplete="off"></label>
-<div class="filters" id="filters" role="group" aria-label="Filtrer par section"></div>
-</div>
-<p class="count" id="count" aria-live="polite"></p>
-<div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
-<noscript><p class="empty">Activez JavaScript pour lire les articles du blog.</p></noscript>
+<section class="page-hero">
+<p class="eyebrow">[ Vidéo ]</p>
+<h1>Mes <span>vidéos</span></h1>
+<p class="lead">Publicités, réels et color grading. Touchez une vidéo pour la lancer.</p>
 </section>
-<article id="articleView" class="article" hidden></article>
-</main>
+
+<div class="filter-scroll-wrapper">
+<div class="filter-scroll-container" id="filters" role="group" aria-label="Filtrer les vidéos">
+<button class="filter-chip active" data-filter="tous"><i class="fas fa-border-all"></i> Tous</button>
+<button class="filter-chip" data-filter="publicite"><i class="fas fa-bullhorn"></i> Publicité</button>
+<button class="filter-chip" data-filter="reel"><i class="fas fa-clapperboard"></i> Réel</button>
+<button class="filter-chip" data-filter="color"><i class="fas fa-sliders-h"></i> Color grading</button>
+</div>
+</div>
+
+<main class="works-grid" id="grid"></main>
+
+<div class="player-modal" id="modal" onclick="closePlayer()">
+<i class="fas fa-times player-close"></i>
+<div class="player-box" id="playerBox" onclick="event.stopPropagation()"></div>
+</div>
 
 <div class="share-widget" id="shareWidget">
 <div class="share-menu">
@@ -242,235 +190,194 @@ body{padding:0 16px 110px}
 <button class="share-item" onclick="shareTo('copy')"><span class="share-label">Copier le lien</span><span class="share-circle copy"><i class="fas fa-link"></i></span></button>
 <button class="share-item" id="nativeItem" onclick="shareTo('native')" style="display:none"><span class="share-label">Autres apps</span><span class="share-circle native"><i class="fas fa-ellipsis-h"></i></span></button>
 </div>
-<button class="share-fab" onclick="toggleShare()" aria-label="Partager"><i class="fas fa-share-alt" id="shareIcon"></i></button>
+<button class="share-fab" id="shareFab" onclick="toggleShare()" aria-label="Partager mon portfolio"><i class="fas fa-share-alt" id="shareIcon"></i></button>
 <div class="share-toast" id="toast">Lien copié !</div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { getFirestore, doc, onSnapshot, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-const app = initializeApp({
-apiKey:"AIzaSyCBv8OFQyvjvSwYvPKS6A-Nc936I2ag8y8",
-authDomain:"portfolio-josy.firebaseapp.com",
-projectId:"portfolio-josy",
-storageBucket:"portfolio-josy.firebasestorage.app",
-messagingSenderId:"49013469804",
-appId:"1:49013469804:web:5a72c64ddc9652cdf71e49",
-measurementId:"G-3N3Z537MDP"
-});
-const db = getFirestore(app);
-const BASE = 'https://portfolio-josy-ratovo.vercel.app/';
-
-const INSTAGRAM_URL = 'https://www.instagram.com/josy.ratovo/';
-
-const CATS = {
-design:{l:'Design',c:'#ff6b00',i:'fa-palette'},
-montage:{l:'Montage',c:'#00b4d8',i:'fa-film'},
-ia:{l:'IA',c:'#8b5cf6',i:'fa-robot'},
-autre:{l:'Autre',c:'#94a3b8',i:'fa-layer-group'}
+const firebaseConfig = {
+apiKey: "AIzaSyCBv8OFQyvjvSwYvPKS6A-Nc936I2ag8y8",
+authDomain: "portfolio-josy.firebaseapp.com",
+projectId: "portfolio-josy",
+storageBucket: "portfolio-josy.firebasestorage.app",
+messagingSenderId: "49013469804",
+appId: "1:49013469804:web:5a72c64ddc9652cdf71e49",
+measurementId: "G-3N3Z537MDP"
 };
 
-const DEFAULT = [{
-slug:'profil-creatif-polyvalent', cat:'autre', date:'2026-09-24', cover:'image/blog.jpg',
-title:'Pourquoi miser sur un profil créatif polyvalent ?',
-excerpt:'Design, vidéo et web : pourquoi la polyvalence est un atout stratégique pour vos projets.',
-content:`Dans le monde du multimédia, la frontière entre le design, la vidéo et le web s'efface de plus en plus. Aujourd'hui, avoir un profil polyvalent sous la main, ce n'est pas juste un bonus : c'est un véritable atout stratégique pour faire avancer un projet sans perdre de temps. Voici pourquoi miser sur la polyvalence change la donne.
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
-## Une vision globale, de l'idée au résultat final
-Un créatif polyvalent ne voit pas un projet par un seul petit bout de la lorgnette. Il comprend l'ensemble du processus :
-- **Cohérence visuelle :** concevoir une affiche ou un visuel, c'est bien, mais penser immédiatement à la façon dont il va s'animer en vidéo ou s'intégrer proprement sur un site web, c'est encore mieux.
-- **Anticipation des contraintes :** connaître le code évite de créer des designs impossibles à intégrer, et maîtriser le montage permet d'adapter les contenus aux bons formats (Reels, web, prints) dès le départ.
+// UN SEUL DOCUMENT FIRESTORE : collection "portfolio" / document "stats"
+const statsDocRef = doc(db, "portfolio", "stats");
 
-## Une communication directe et zéro perte de temps
-Enchaîner les intermédiaires (un designer, puis un monteur, puis un dev) finit souvent par créer de l'attente inutile.
-- **Un interlocuteur unique :** les échanges restent simples, fluides et rapides.
-- **Le bon vocabulaire :** parler la langue des graphistes et celle du code permet de faire le pont entre l'intention artistique et la réalité technique sans aucune friction.
+const VIDEOS = [
+{ docId: 'video-pub', id: 'n9Jwxfyr-Fc', title: 'Motion design', cat: 'publicite', vertical: false },
+{ docId: 'video-color', id: 'eE11JZ8fjoc', title: 'Color grading', cat: 'color', vertical: false },
+{ docId: 'video-reel', id: '_HGenOT8UKQ', title: 'Transformer une interview brute en un format court captivant et prêt à performer sur Reels, TikTok et Shorts', cat: 'reel', vertical: true }
+];
 
-## Agilité et réactivité sur le terrain
-Sur un projet, les imprévus ou les petits ajustements de dernière minute arrivent toujours.
-- **Adaptabilité immédiate :** besoin d'une retouche photo rapide, d'une modification sur une vidéo ou d'un ajustement d'interface ? Tout peut être réglé directement, sans dépendre d'un prestataire externe.
-- **Optimisation des ressources :** moins de temps perdu en coordination signifie un projet qui avance plus vite et un budget mieux géré.
+document.getElementById('count').textContent = VIDEOS.length + ' vidéos';
 
-## En résumé
-Recruter un profil polyvalent, c'est choisir la fluidité, la réactivité et une direction artistique cohérente de bout en bout. C'est transformer des compétences variées en une seule force d'exécution au service de vos idées.`
-}];
+const LABELS = { publicite: 'Publicité', reel: 'Réel', color: 'Color grading' };
 
-const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
-
-// Titre bleu : "## Titre" ou "##Titre" (l'espace n'est plus obligatoire)
-const HEAD = /^##(?!#)\s*(\S.*)$/;
-
-// Mise en forme : 1 ligne vide = nouveau paragraphe, 2 ou 3 lignes vides = espace en plus
-function md(t){
-const out=[]; let list=false, hn=0, blanks=0;
-String(t||'').split('\n').forEach(l=>{
-l=l.trim();
-if(!l){ blanks++; return; }
-if(blanks>1){
-if(list){out.push('</ul>');list=false}
-out.push('<div style="height:'+((blanks-1)*28)+'px"></div>');
-}
-blanks=0;
-if(l.startsWith('![') && l.includes('](')){
-const match = l.match(/^!\[(.*?)\]\((.*?)\)$/);
-if(match){ if(list){out.push('</ul>');list=false} out.push('<div style="text-align:center;margin:24px 0;"><img src="'+match[2]+'" alt="'+esc(match[1])+'" style="max-width:100%;border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,0.5);border:1px solid rgba(255,255,255,0.08);"></div>'); return; }
-}
-if(l.startsWith('- ')){ if(!list){out.push('<ul>');list=true} out.push('<li>'+inl(l.slice(2))+'</li>'); return; }
-if(list){out.push('</ul>');list=false}
-const h = l.match(HEAD);
-out.push(h ? '<h2 id="s'+(hn++)+'">'+inl(h[1])+'</h2>' : '<p>'+inl(l)+'</p>');
-});
-if(list) out.push('</ul>');
-return out.join('');
-}
-const fmt = d => d ? new Date(d+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : '';
-const rt = t => Math.max(1, Math.round(String(t||'').split(/\s+/).length/200));
-const abs = p => /^https?:/.test(p) ? p : BASE + p;
-
-let arts = [], current = 'tous', q = '';
+let likesMap = {};
+let currentFilter = 'tous';
 const grid = document.getElementById('grid');
 
-function card(a,i){
-const c = CATS[a.cat] || CATS.autre;
-return `<a class="card" style="--c:${c.c};animation-delay:${i*0.05}s" href="blog.html?a=${encodeURIComponent(a.slug)}">
-<div class="thumb">${a.cover?`<img src="${esc(a.cover)}" alt="${esc(a.title)}" loading="${i<3?'eager':'lazy'}" decoding="async">`:`<i class="fas ${c.i}"></i>`}<span class="chip"><i class="fas ${c.i}"></i> ${c.l}</span></div>
-<div class="body"><h2>${esc(a.title)}</h2><p>${esc(a.excerpt||'')}</p>
-<div class="foot"><span>${fmt(a.date)}</span><span>${rt(a.content)} min de lecture</span></div></div></a>`;
-}
-
-const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-function showList(){
-document.getElementById('listView').hidden = false;
-const s = new URLSearchParams(location.search).get('s');
-if(s && CATS[s]) current = s;
-const f = document.getElementById('filters');
-const n = k => arts.filter(a => a.cat===k).length;
-f.innerHTML = `<button class="filter-chip" data-f="tous" aria-pressed="false"><i class="fas fa-border-all"></i> Tous <small>${arts.length}</small></button>` +
-Object.entries(CATS).map(([k,c])=>`<button class="filter-chip${n(k)?'':' dim'}" data-f="${k}" aria-pressed="false"><i class="fas ${c.i}"></i> ${c.l} <small>${n(k)}</small></button>`).join('');
-f.addEventListener('click', e=>{
-const b = e.target.closest('.filter-chip'); if(!b) return;
-current = b.dataset.f;
-history.replaceState(null,'', current==='tous' ? 'blog.html' : 'blog.html?s='+current);
-renderGrid();
+// ÉCOUTEUR TEMPS RÉEL SUR LE DOCUMENT UNIQUE
+onSnapshot(statsDocRef, (snapshot) => {
+if (snapshot.exists()) { likesMap = snapshot.data(); }
+render();
+}, (error) => {
+console.warn("Firestore non accessible, mode local.");
+render();
 });
-document.getElementById('q').addEventListener('input', e => { q = norm(e.target.value.trim()); renderGrid(); });
-renderGrid();
-const ld = document.createElement('script'); ld.type='application/ld+json';
-ld.textContent = JSON.stringify({"@context":"https://schema.org","@type":"ItemList","itemListElement":arts.map((a,i)=>({"@type":"ListItem","position":i+1,"url":BASE+'blog.html?a='+encodeURIComponent(a.slug),"name":a.title}))});
-document.head.appendChild(ld);
-}
 
-function renderGrid(){
-document.querySelectorAll('#filters .filter-chip').forEach(b => {
-const on = b.dataset.f === current;
-b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
+function render() {
+const list = VIDEOS.filter(v => currentFilter === 'tous' || v.cat === currentFilter);
+grid.innerHTML = list.length ? '' : '<p class="empty">Aucune vidéo dans cette catégorie pour le moment.</p>';
+
+list.forEach((v, i) => {
+const isLiked = localStorage.getItem('liked_video_' + v.docId) === 'true';
+const likesCount = likesMap[v.docId] || 0;
+
+const card = document.createElement('article');
+card.className = 'video-card';
+card.style.animationDelay = (i * 0.07) + 's';
+card.innerHTML = `
+<div class="thumb">
+<img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${v.title} — ${LABELS[v.cat] || v.cat} par Josy Ratovo" loading="lazy" decoding="async">
+<span class="badge">${LABELS[v.cat] || v.cat}</span>
+<div class="play-icon"><i class="fas fa-play"></i></div>
+</div>
+<h2 class="video-title">${v.title}</h2>
+<div class="card-divider"></div>
+<div class="card-actions">
+<div class="heart ${isLiked ? '' : 'unliked'}" data-docid="${v.docId}">
+<button aria-label="Aimer cette vidéo"><i class="${isLiked ? 'fas' : 'far'} fa-heart"></i></button>
+<span class="heart-count">${likesCount}</span>
+</div>
+<button class="details-btn">Regarder</button>
+</div>`;
+
+card.querySelector('.thumb').addEventListener('click', () => openPlayer(v.id, v.vertical));
+card.querySelector('.details-btn').addEventListener('click', () => openPlayer(v.id, v.vertical));
+card.querySelector('.heart').addEventListener('click', function() { handleLike(this, v.docId); });
+
+grid.appendChild(card);
 });
-const l = arts.filter(a => (current==='tous' || a.cat===current) && (!q || norm(a.title+' '+a.excerpt+' '+a.content).includes(q)));
-document.getElementById('count').textContent = l.length+' article'+(l.length>1?'s':'')+(current!=='tous'?' · '+CATS[current].l:'')+(q?' · résultats de la recherche':'');
-document.getElementById('count-tag').textContent = arts.length+' articles';
-grid.innerHTML = l.length ? l.map(card).join('') : '<div class="empty"><p>Aucun article ne correspond pour le moment.</p><button class="reset" id="reset"><i class="fas fa-undo"></i> Voir tous les articles</button></div>';
-const r = document.getElementById('reset');
-if(r) r.onclick = () => { current='tous'; q=''; document.getElementById('q').value=''; history.replaceState(null,'','blog.html'); renderGrid(); };
 }
 
-function setMeta(sel, attr, v){ const e=document.querySelector(sel); if(e) e.setAttribute(attr, v); }
+document.getElementById('filters').addEventListener('click', e => {
+const chip = e.target.closest('.filter-chip');
+if (!chip) return;
+document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+chip.classList.add('active');
+currentFilter = chip.dataset.filter;
+render();
+});
 
-function showArticle(slug){
-document.getElementById('listView').hidden = true;
-const a = arts.find(x => x.slug===slug);
-const v = document.getElementById('articleView');
-v.hidden = false;
-if(!a){
-v.innerHTML = '<a class="back" href="blog.html"><i class="fas fa-arrow-left"></i> Tous les articles</a><h1>Article introuvable</h1><p style="color:var(--muted);margin-top:12px">Cet article n\'existe pas ou n\'est plus publié.</p>';
-document.title = 'Article introuvable — Josy Ratovo';
-setMeta('meta[name=robots]','content','noindex');
-return;
-}
-const c = CATS[a.cat] || CATS.autre;
-const url = BASE+'blog.html?a='+encodeURIComponent(a.slug);
-const heads = String(a.content||'').split('\n').map(l=>l.trim()).filter(l=>HEAD.test(l)).map(l=>l.match(HEAD)[1].replace(/\*\*/g,''));
-const toc = heads.length>=3 ? `<details class="toc"${innerWidth>600?' open':''}><summary><i class="fas fa-list"></i> Sommaire</summary><ol>${heads.map((h,i)=>`<li><a href="#s${i}">${esc(h)}</a></li>`).join('')}</ol></details>` : '';
-const i = arts.findIndex(x => x.slug===slug), newer = arts[i-1], older = arts[i+1];
-const link = (x,label,ic,cls) => `<a class="${cls}" href="blog.html?a=${encodeURIComponent(x.slug)}"><small><i class="fas ${ic}"></i> ${label}</small><b>${esc(x.title)}</b></a>`;
-const pn = (newer||older) ? `<nav class="pn" aria-label="Autres articles">${older?link(older,'Article précédent','fa-arrow-left','l'):'<span></span>'}${newer?link(newer,'Article suivant','fa-arrow-right','r'):'<span></span>'}</nav>` : '';
-const follow = `<div class="cta"><a href="${esc(INSTAGRAM_URL)}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i> Me suivre sur Instagram</a></div>`;
-const shareEnd = `<div class="share-mini"><button type="button" onclick="shareMini(event)" aria-label="Partager cet article" title="Partager"><i class="fas fa-share-alt"></i></button></div>`;
-v.innerHTML = `<nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><i class="fas fa-chevron-right"></i><a href="blog.html">Blog</a><i class="fas fa-chevron-right"></i><a href="blog.html?s=${a.cat}">${c.l}</a></nav>
-${a.cover?`<div class="cover"><img src="${esc(a.cover)}" alt="${esc(a.title)}" decoding="async"></div>`:''}
-<span class="tag" style="--c:${c.c}">${c.l}</span>
-<h1>${esc(a.title)}</h1>
-<div class="meta"><span><i class="fas fa-user"></i>Josy Ratovo</span><span><i class="far fa-calendar"></i>${fmt(a.date)}</span><span><i class="far fa-clock"></i>${rt(a.content)} min de lecture</span></div>
-${toc}
-<div class="content">${md(a.content)}</div>
-${follow}
-${shareEnd}
-${pn}
-<div class="all"><a href="blog.html"><i class="fas fa-th-large"></i> Voir tous les articles</a></div>`;
-const title = a.title+' | Josy Ratovo', desc = a.excerpt || a.title;
-document.title = title;
-setMeta('meta[name=description]','content',desc);
-setMeta('link[rel=canonical]','href',url);
-setMeta('meta[property="og:type"]','content','article');
-setMeta('meta[property="og:title"]','content',title);
-setMeta('meta[property="og:description"]','content',desc);
-setMeta('meta[property="og:url"]','content',url);
-if(a.cover && !a.cover.startsWith('data:')) setMeta('meta[property="og:image"]','content',abs(a.cover));
-const ld = document.createElement('script'); ld.type='application/ld+json';
-ld.textContent = JSON.stringify([
-{"@context":"https://schema.org","@type":"BlogPosting","headline":a.title,"description":desc,"datePublished":a.date,"inLanguage":"fr","articleSection":c.l,"mainEntityOfPage":url,"image":(a.cover&&!a.cover.startsWith('data:'))?abs(a.cover):undefined,"author":{"@type":"Person","name":"Josy Ratovo"}},
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-{"@type":"ListItem","position":1,"name":"Accueil","item":BASE},
-{"@type":"ListItem","position":2,"name":"Blog","item":BASE+'blog.html'},
-{"@type":"ListItem","position":3,"name":c.l,"item":BASE+'blog.html?s='+a.cat},
-{"@type":"ListItem","position":4,"name":a.title,"item":url}]}
-]);
-document.head.appendChild(ld);
-const bar = document.getElementById('progress');
-addEventListener('scroll', () => {
-const h = document.documentElement, t = h.scrollHeight - h.clientHeight;
-bar.style.width = (t>0 ? h.scrollTop/t*100 : 0) + '%';
-}, {passive:true});
+async function handleLike(el, docId) {
+const icon = el.querySelector('i');
+const span = el.querySelector('.heart-count');
+let n = parseInt(span.innerText) || 0;
+const isCurrentlyUnliked = el.classList.contains('unliked');
+
+const updatePayload = {};
+if (isCurrentlyUnliked) {
+el.classList.remove('unliked');
+icon.className = 'fas fa-heart';
+span.innerText = n + 1;
+localStorage.setItem('liked_video_' + docId, 'true');
+updatePayload[docId] = increment(1);
+} else {
+el.classList.add('unliked');
+icon.className = 'far fa-heart';
+span.innerText = Math.max(0, n - 1);
+localStorage.removeItem('liked_video_' + docId);
+updatePayload[docId] = increment(-1);
 }
 
-async function load(){
-let remote = [];
-try{
-const s = await getDocs(query(collection(db,'articles'), where('published','==',true)));
-s.forEach(d => remote.push({slug:d.id, ...d.data()}));
-}catch(e){ console.warn('Articles Firestore indisponibles : affichage des articles intégrés.'); }
-arts = [...remote, ...DEFAULT.filter(x => !remote.some(r => r.slug===x.slug))]
-.map(a => ({...a, cat: CATS[a.cat] ? a.cat : 'autre'}))
-.sort((a,b) => (b.date||'').localeCompare(a.date||''));
-const slug = new URLSearchParams(location.search).get('a');
-slug ? showArticle(slug) : showList();
+try {
+await updateDoc(statsDocRef, updatePayload);
+} catch (e) {
+try {
+await setDoc(statsDocRef, updatePayload, { merge: true });
+} catch (err) { console.log("Sauvegarde locale active"); }
 }
-load();
+}
 
-// PARTAGE
+const modal = document.getElementById('modal');
+const box = document.getElementById('playerBox');
+
+window.openPlayer = function(id, vertical) {
+box.className = 'player-box' + (vertical ? ' vertical' : '');
+box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0"
+allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+modal.classList.add('show');
+closeShare();
+};
+
+window.closePlayer = function() {
+modal.classList.remove('show');
+box.innerHTML = '';
+};
+
+const SHARE_URL = 'https://rajosyportfolio.netlify.app/';
+const SHARE_TITLE = 'Josy Ratovo — Portfolio';
+const SHARE_TEXT = 'Découvre mes réalisations vidéos :';
 const widget = document.getElementById('shareWidget');
 const icon = document.getElementById('shareIcon');
 const toast = document.getElementById('toast');
-if(navigator.share) document.getElementById('nativeItem').style.display='flex';
-window.toggleShare = () => { const o = widget.classList.toggle('open'); icon.className = o ? 'fas fa-times' : 'fas fa-share-alt'; };
-const closeShare = () => { widget.classList.remove('open'); icon.className='fas fa-share-alt'; };
-function showToast(m){ toast.textContent=m; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),2200); }
-window.shareTo = async p => {
-const url = location.href.split('#')[0], text = document.title;
-if(p==='whatsapp') window.open('https://wa.me/?text='+encodeURIComponent(text+' '+url),'_blank','noopener');
-if(p==='facebook') window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url),'_blank','noopener');
-if(p==='copy'){ try{ await navigator.clipboard.writeText(url); showToast('Lien copié !'); }catch(e){ prompt('Copie ce lien :',url); } }
-if(p==='native'){ try{ await navigator.share({title:text,url}); }catch(e){} }
+
+if (navigator.share) document.getElementById('nativeItem').style.display = 'flex';
+
+window.toggleShare = function() {
+const open = widget.classList.toggle('open');
+icon.className = open ? 'fas fa-times' : 'fas fa-share-alt';
+};
+
+window.closeShare = function() {
+widget.classList.remove('open');
+icon.className = 'fas fa-share-alt';
+};
+
+function showToast(msg) {
+toast.textContent = msg;
+toast.classList.add('show');
+setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+window.shareTo = async function(p) {
+const url = SHARE_URL;
+if (p === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(SHARE_TEXT + ' ' + url), '_blank', 'noopener');
+if (p === 'facebook') window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url), '_blank', 'noopener');
+if (p === 'copy') {
+try { await navigator.clipboard.writeText(url); showToast('Lien copié !'); }
+catch (e) { prompt('Copie ce lien :', url); }
+}
+if (p === 'native') { try { await navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url }); } catch (e) {} }
 closeShare();
 };
-window.shareMini = ev => {
-ev.stopPropagation();
-if(navigator.share){ window.shareTo('native'); }
-else { widget.classList.add('open'); icon.className='fas fa-times'; }
-};
-document.addEventListener('click', e => { if(!widget.contains(e.target)) closeShare(); });
-document.addEventListener('keydown', e => { if(e.key==='Escape') closeShare(); });
+
+document.addEventListener('keydown', (e) => {
+if (
+e.key === 'F12' ||
+(e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) ||
+(e.ctrlKey && (e.key === 'u' || e.key === 'U' || e.key === 's' || e.key === 'S'))
+) {
+e.preventDefault();
+}
+});
+
+document.addEventListener('click', e => { if (!widget.contains(e.target)) closeShare(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeShare(); closePlayer(); } });
+
+render();
 </script>
 </body>
 </html>
