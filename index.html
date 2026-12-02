@@ -112,7 +112,7 @@ header{position:fixed;top:0;left:0;width:100%;background:rgba(10,10,10,.9);backd
 .hero-left{padding-bottom:var(--space-lg)}
 .hero-role{font-size:1.5rem;font-weight:700;line-height:1.2}
 .hero-role span{color:var(--orange-neon)}
-.hero-hook{font-size:1.2rem;font-weight:700;line-height:1.3;margin-top:var(--space-sm)}
+.hero-hook{font-size:1.2rem;font-weight:500;line-height:1.3;margin-top:var(--space-sm)}
 .punchline{margin:var(--space-sm) 0 var(--space-lg);color:var(--text-muted);font-size:.95rem;max-width:34ch}
 .cta-container{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-md)}
 .btn{flex:0 1 auto;padding:12px 26px;font-size:.9rem;font-weight:bold;text-align:center;text-decoration:none;border-radius:50px;cursor:pointer;transition:all .3s cubic-bezier(.25,.8,.25,1)}
@@ -167,7 +167,7 @@ header{position:fixed;top:0;left:0;width:100%;background:rgba(10,10,10,.9);backd
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,107,0,.12);border:1px solid var(--orange-neon);color:var(--orange-glow);font-weight:700;font-size:.85rem}
 .plans-title{font-size:1.1rem;color:#fff;margin-bottom:var(--space-lg);text-transform:uppercase;letter-spacing:1px}
 .plans-title span{color:var(--orange-neon);text-transform:none;letter-spacing:0;font-size:.9rem;margin-left:8px}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-lg);align-items:start}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-lg);align-items:start}
 .plan{position:relative;background:var(--bg-card);border:1px solid rgba(0,180,216,.25);border-radius:16px;padding:var(--space-xl);transition:transform .3s,border-color .3s}
 .plan:hover{transform:translateY(-4px);border-color:var(--blue-neon)}
 .plan.featured{border-color:var(--orange-neon);box-shadow:0 0 30px rgba(255,107,0,.15)}
@@ -351,6 +351,11 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 .hero-hook{text-align:center}
 .hero-role{text-align:center}
 }
+.plan-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+.plan-head h4{margin:0}
+.plan-head .plan-price{font-size:2rem}
+@media (max-width:1000px){.plans{grid-template-columns:1fr;max-width:560px;margin:0 auto}}
+@media (max-width:900px){.plan-head{flex-direction:column;align-items:flex-start;gap:4px}.plan-head .plan-price{font-size:2.2rem}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,7 +391,7 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 <span class="info-btn" aria-hidden="true">i</span>
 <h2 id="info-modal-title">À propos de ce site</h2>
 </div>
-<p>Ce site a été fait avec l’aide de l’IA. Les idées, les choix et les vérifications sont les miens.</p>
+<p>.</p>
 </div>
 </div>
 
@@ -407,7 +412,7 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 
 <div class="hero-grid">
 <div class="hero-left">
-<h2 class="hero-role">Je crée le <span>site des entrepreneurs</span></h2>
+<h2 class="hero-role">Je crée le <span>site des entrepreneurs/freelancer</span></h2>
 <p class="hero-hook">Vous cherchez un site ? Vous êtes en train d’en regarder un.</p>
 <p class="punchline">Une page claire qui dit qui vous êtes et ce que vous vendez. Avec un blog que vous seul pouvez publier.</p>
 <div class="cta-container">
@@ -417,7 +422,7 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 </div>
 
 <div class="hero-visual img-wrapper skeleton">
-<img src="image/who.jpg" alt="Travail d'illustration de Josy Ratovo, créateur multimédia et designer graphique" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
+<img src="image/travail-illustration-josy-ratovo.png" alt="Travail d'illustration de Josy Ratovo, créateur multimédia et designer graphique" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
 <div class="protection-overlay"></div>
 </div>
 
@@ -500,11 +505,26 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 </ol>
 </div>
 </div>
-<h3 class="plans-title">Deux formules <span>prix de lancement</span></h3>
+<h3 class="plans-title">Trois formules <span>prix de lancement</span></h3>
 <div class="plans">
 <div class="plan">
-<h4>Site Essentiel</h4>
-<div class="plan-price">70 €</div>
+<div class="plan-head"><h4>Landing page</h4><div class="plan-price">40 €</div></div>
+<div class="plan-ar">200 000 Ar</div>
+<ul>
+<li>Design responsive<span class="yes">✓</span></li>
+<li>Présentation professionnelle<span class="yes">✓</span></li>
+<li>Galerie de projets<span class="no">—</span></li>
+<li>Section compétences<span class="no">—</span></li>
+<li>Blog<span class="no">—</span></li>
+<li>Pages d’articles<span class="no">—</span></li>
+<li>Animations personnalisées<span>Simples</span></li>
+<li>SEO<span>Basique</span></li>
+<li>Formulaire de contact<span class="yes">✓</span></li>
+<li>CV téléchargeable<span class="no">—</span></li>
+</ul>
+</div>
+<div class="plan">
+<div class="plan-head"><h4>Site Essentiel</h4><div class="plan-price">70 €</div></div>
 <div class="plan-ar">350 000 Ar</div>
 <ul>
 <li>Design responsive<span class="yes">✓</span></li>
@@ -521,8 +541,7 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 </div>
 <div class="plan featured">
 <span class="plan-badge">Blog inclus</span>
-<h4>Site Professionnel</h4>
-<div class="plan-price">130 €</div>
+<div class="plan-head"><h4>Site Professionnel</h4><div class="plan-price">130 €</div></div>
 <div class="plan-ar">650 000 Ar</div>
 <ul>
 <li>Design responsive<span class="yes">✓</span></li>
@@ -541,10 +560,10 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 <div class="options">
 <div class="option"><strong>Hébergement</strong><b>Gratuit</b><span>avec une adresse en votre-nom.vercel.app</span></div>
 <div class="option"><strong>Nom de domaine</strong><b>15 €/an</b><span>pour avoir votre propre adresse</span></div>
-<div class="option"><strong>Maintenance</strong><b>15 €/mois</b><span>optionnelle</span></div>
+<div class="option"><strong>Maintenance</strong><b>15 €/mois</b><span>(1 mois offert)</span><br><br><span>Optionnelle : petites modifications de texte ou d’image (2 par mois), vérification que le site fonctionne, et sauvegarde du blog.</span></div>
 </div>
 <div class="faq">
-<details><summary>Et si je veux changer un texte ?</summary><p>Les modifications sont incluses pendant 15 jours.</p></details>
+<details><summary>Et si je veux changer un texte ?</summary><p>Les modifications sont incluses pendant 30 jours.</p></details>
 <details><summary>Je ne sais pas écrire d’articles.</summary><p>Je vous montre comment publier le premier, pas à pas.</p></details>
 </div>
 <div class="offer-proof">
