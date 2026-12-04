@@ -475,6 +475,47 @@ textarea.form-control{min-height:145px}
 
 </style>
 <script src="theme.js"></script>
+
+<style id="redesigned-body-styles">
+.redesigned-intro,.redesigned-offer{position:relative}
+.redesign-intro-head,.redesign-projects-head{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;margin:0 0 48px}
+.redesign-kicker{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-bottom:18px}
+.redesign-intro-head .section-title,.redesign-section-intro .section-title{max-width:720px;margin:0;line-height:1.08}
+.redesign-intro-head .section-title em,.redesign-section-intro .section-title em,.redesign-process-heading em{font-family:Georgia,serif;font-weight:400}
+.redesign-intro-head>p,.redesign-projects-head>p,.redesign-section-intro>p,.redesign-pricing-heading>p{max-width:420px;color:var(--text-muted);line-height:1.7;margin:0 0 5px}
+.redesign-projects-head{border-top:1px solid var(--border-color,rgba(128,128,128,.25));padding-top:28px;margin-top:54px;margin-bottom:24px}
+.project-status{font-size:.85rem;color:var(--text-muted);font-weight:400}
+.project-info-bottom{padding:20px 10px 10px}
+.redesigned-offer{padding-top:clamp(48px,8vw,110px)}
+.redesign-section-intro{display:grid;grid-template-columns:1fr .8fr;gap:30px;align-items:end;margin-bottom:50px}
+.redesign-section-intro .redesign-kicker{grid-column:1/-1;margin-bottom:-12px}
+.redesign-section-intro>p{padding-bottom:5px}
+.redesign-services-list{border-top:1px solid var(--border-color,rgba(128,128,128,.25))}
+.redesign-service-row{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(150px,230px);gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid var(--border-color,rgba(128,128,128,.25))}
+.redesign-service-number{font-size:.75rem;color:var(--text-muted);letter-spacing:.08em}
+.redesign-service-copy h3{font-size:clamp(1.35rem,2.5vw,2rem);margin:0 0 12px}
+.redesign-service-copy p{max-width:570px;color:var(--text-muted);line-height:1.65;margin:12px 0 0}
+.service-tags{display:flex;flex-wrap:wrap;gap:7px}
+.service-tags span{font-size:.72rem;border:1px solid var(--border-color,rgba(128,128,128,.3));border-radius:30px;padding:6px 11px;color:var(--text-muted)}
+.redesign-service-image{height:130px;border-radius:12px;overflow:hidden;background:var(--surface-2,rgba(128,128,128,.1))}
+.redesign-service-image img{width:100%;height:100%;object-fit:cover;display:block}
+.redesign-process{margin:clamp(55px,8vw,100px) 0}
+.redesign-process-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.redesign-process-heading h3{font-size:clamp(1.6rem,3vw,2.5rem);margin:0}
+.redesign-process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border-color,rgba(128,128,128,.25));border-bottom:1px solid var(--border-color,rgba(128,128,128,.25))}
+.redesign-process-grid article{padding:24px 18px 25px 0}
+.redesign-process-grid article+article{padding-left:20px;border-left:1px solid var(--border-color,rgba(128,128,128,.25))}
+.redesign-process-grid article>span{font-size:.8rem;color:var(--text-muted)}
+.redesign-process-grid h4{font-size:1.15rem;margin:24px 0 8px}
+.redesign-process-grid p{font-size:.9rem;line-height:1.6;color:var(--text-muted);margin:0}
+.redesign-pricing-heading{margin:0 0 25px}
+.redesign-pricing-heading .plans-title{margin:0 0 10px}
+.redesign-pricing-heading .plans-title span{font-family:Georgia,serif;font-weight:400}
+.redesign-pricing-heading>p{max-width:550px}
+@media(max-width:760px){.redesign-intro-head,.redesign-projects-head,.redesign-section-intro{grid-template-columns:1fr;gap:14px}.redesign-intro-head,.redesign-projects-head{margin-bottom:28px}.redesign-section-intro .redesign-kicker{grid-column:auto;margin-bottom:0}.redesign-service-row{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:22px 0}.redesign-service-image{grid-column:2;height:145px;width:100%}.redesign-process-heading{display:block}.redesign-process-heading h3{margin-top:12px}.redesign-process-grid{grid-template-columns:repeat(2,1fr)}.redesign-process-grid article{padding:20px 12px 20px 0}.redesign-process-grid article+article{padding-left:12px}.redesign-process-grid article:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--border-color,rgba(128,128,128,.25))}.redesign-process-grid article:nth-child(4){border-top:1px solid var(--border-color,rgba(128,128,128,.25))}}
+@media(max-width:430px){.redesign-service-row{grid-template-columns:42px minmax(0,1fr)}.service-tags span{font-size:.66rem;padding:5px 8px}.redesign-process-grid h4{margin-top:16px}}
+</style>
+
 </head>
 <body>
 
@@ -504,7 +545,7 @@ textarea.form-control{min-height:145px}
 <span class="info-btn" aria-hidden="true">i</span>
 <h2 id="info-modal-title">À propos de ce site</h2>
 </div>
-<p>.</p>
+<p>Ce portfolio présente mon approche de la création web, du design et de l’audiovisuel. Certaines étapes de conception peuvent être accompagnées par des outils d’intelligence artificielle ; les choix créatifs et les vérifications restent réalisés par mes soins.</p>
 </div>
 </div>
 
@@ -516,7 +557,7 @@ textarea.form-control{min-height:145px}
 <div class="avail">
 <span class="avail-photo img-wrapper skeleton" style="border-radius:50%"><img src="who.jpg" alt="Josy Ratovo" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"></span>
 <span class="dot" aria-hidden="true"></span>
-<span>Disponible pour 0 nouveau site ce mois-ci</span>
+<span>Disponible pour 1 nouveau site ce mois-ci</span>
 </div>
 <span class="hero-tag">[ Antananarivo ]</span>
 </div>
@@ -535,7 +576,7 @@ textarea.form-control{min-height:145px}
 </div>
 
 <div class="hero-visual img-wrapper skeleton">
-<img src="image/who.jpg" alt="Travail d'illustration de Josy Ratovo, créateur multimédia et designer graphique" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
+<img src="image/travail-illustration-josy-ratovo.png" alt="Travail d'illustration de Josy Ratovo, créateur multimédia et designer graphique" loading="eager" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
 <div class="protection-overlay"></div>
 </div>
 
@@ -546,140 +587,154 @@ textarea.form-control{min-height:145px}
 </div>
 </section>
 
-<!-- SECTION 2 : PROJETS -->
-<section id="projets-preview" class="projects-section fade-in-section">
-<h2 class="section-title">Des idées transformées en projets.</h2>
-<div class="projects-grid">
+<!-- SECTION 2 : INTRODUCTION ET REALISATIONS -->
+<section id="projets-preview" class="projects-section fade-in-section redesigned-intro">
+  <div class="redesign-intro-head">
+    <div>
+      <span class="redesign-kicker">01 / CE QUE JE FAIS</span>
+      <h2 class="section-title">De votre activité à sa <em>réalité digitale.</em></h2>
+    </div>
+    <p>Vous connaissez votre métier. Je vous accompagne pour le présenter en ligne avec un site clair, soigné et adapté à vos clients.</p>
+  </div>
 
-<div class="project-card" id="venty">
-<div class="project-info">
-<span class="project-tag">UI/UX & Web Dev</span>
-<h3>Venty <p style="display:inline;font-size:.9rem;color:var(--text-muted)">(en cours)</p></h3>
-<p>Une plateforme web dédiée à la transparence des initiatives solidaires et au suivi des contributions.</p>
-<button class="accordion-trigger" id="venty-trigger">[ Voir la présentation ] <span class="icon">▼</span></button>
-</div>
-<div class="accordion-content" id="venty-content">
-<p><strong>Venty</strong> est un projet d'application web axé sur la transparence des initiatives de solidarité et des projets RSE. La plateforme centralise les données des dons, génère des rapports visuels détaillés et offre un tableau de bord d'administration sécurisé pour suivre l'impact réel des contributions sur le terrain.</p>
-<div class="venty-img-wrapper img-wrapper skeleton">
-<img src="image/ventyscreen.png" alt="Interface de l'application Venty" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
-<div class="protection-overlay"></div>
-</div>
-<a href="#contact" class="card-btn">En savoir plus</a>
-</div>
-</div>
+  <div class="redesign-projects-head">
+    <span class="redesign-kicker">02 / SÉLECTION DE PROJETS</span>
+    <p>Des idées transformées en expériences visuelles et digitales.</p>
+  </div>
 
-<div class="project-card" id="audiovisuel-creation">
-<div class="slider-container-3d">
-<div class="carousel-3d" id="carousel3d">
-<div class="slide-card-3d img-wrapper skeleton"><img src="image/affiche-grand-illustrator-josy-ratovo.png" alt="Affiche Grand Opening" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
-<div class="slide-card-3d img-wrapper skeleton"><img src="image/venty.jpg" alt="Projet Venty, identité visuelle" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
-<div class="slide-card-3d img-wrapper skeleton"><img src="image/affiche-illustrator-dj23-josy-ratovo.png" alt="Affiche DJ23: illustration,illustratir,affiche,design" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
-<div class="slide-card-3d img-wrapper skeleton"><img src="image/moodboard-josy-ratovo.jpg" alt="Josy Ratovo, créateur multimédia: motivation,esthétique,picsart,mood" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
-</div>
-</div>
-<div class="project-info" style="padding-bottom:10px">
-<span class="project-tag">Audiovisuel & Création</span>
-<h3>Création audiovisuelle et graphique</h3>
-<p>Identités visuelles, affiches et vidéos : des créations pour donner du caractère aux idées et aux marques.</p>
-</div>
-<div class="slider-actions"><a href="oeuvres.html" class="see-all-btn">Tout voir</a></div>
-</div>
+  <div class="projects-grid">
+    <div class="project-card" id="venty">
+      <div class="project-info">
+        <span class="project-tag">UI/UX & Web Dev</span>
+        <h3>Venty <span class="project-status">(en cours)</span></h3>
+        <p>Une plateforme web dédiée à la transparence des initiatives solidaires et au suivi des contributions.</p>
+        <button class="accordion-trigger" id="venty-trigger" type="button">[ Voir la présentation ] <span class="icon">▼</span></button>
+      </div>
+      <div class="accordion-content" id="venty-content">
+        <p><strong>Venty</strong> est un projet d'application web axé sur la transparence des initiatives de solidarité et des projets RSE. La plateforme centralise les données des dons, génère des rapports visuels détaillés et offre un tableau de bord d'administration sécurisé pour suivre l'impact réel des contributions sur le terrain.</p>
+        <div class="venty-img-wrapper img-wrapper skeleton">
+          <img src="image/ventyscreen.png" alt="Interface de l'application Venty" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');">
+          <div class="protection-overlay"></div>
+        </div>
+        <a href="#contact" class="card-btn">En savoir plus</a>
+      </div>
+    </div>
 
-</div>
+    <div class="project-card" id="audiovisuel-creation">
+      <div class="slider-container-3d">
+        <div class="carousel-3d" id="carousel3d">
+          <div class="slide-card-3d img-wrapper skeleton"><img src="image/affiche-grand-illustrator-josy-ratovo.png" alt="Affiche Grand Opening" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
+          <div class="slide-card-3d img-wrapper skeleton"><img src="image/venty.jpg" alt="Projet Venty, identité visuelle" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
+          <div class="slide-card-3d img-wrapper skeleton"><img src="image/affiche-illustrator-dj23-josy-ratovo.png" alt="Affiche DJ23 : illustration et design" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
+          <div class="slide-card-3d img-wrapper skeleton"><img src="image/moodboard-josy-ratovo.jpg" alt="Moodboard créatif de Josy Ratovo" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.remove('skeleton');"><div class="protection-overlay"></div></div>
+        </div>
+      </div>
+      <div class="project-info project-info-bottom">
+        <span class="project-tag">Audiovisuel & Création</span>
+        <h3>Création audiovisuelle et graphique</h3>
+        <p>Identités visuelles, affiches et vidéos : des créations pour donner du caractère aux idées et aux marques.</p>
+      </div>
+      <div class="slider-actions"><a href="oeuvres.html" class="see-all-btn">Tout voir</a></div>
+    </div>
+  </div>
 </section>
 
-<!-- SECTION : VOTRE SITE -->
-<section id="votre-site" class="offer-section fade-in-section">
-<h2 class="section-title">Un site web. De nouvelles possibilités pour votre activité.</h2>
-<div class="offer-problem">
-<p class="quote">Votre activité mérite un espace qui évolue avec vos ambitions.</p>
-<p>Présentez vos services, valorisez vos réalisations et développez votre présence en ligne avec un site conçu autour de votre identité.</p>
-</div>
-<div class="offer-cols">
-<div class="offer-box">
-<h3>Un site pensé pour évoluer</h3>
-<ul class="highlight-list" style="margin-top:0">
-<li>Un site à votre image, avec vos couleurs et votre logo</li>
-<li>Une expérience adaptée aux téléphones et ordinateurs</li>
-<li>Un accès direct à WhatsApp pour faciliter les échanges</li>
-<li>Un formulaire pour recevoir les demandes de vos visiteurs</li>
-<li>Un blog administrable et protégé (formule Professionnel)</li>
-<li>Un accompagnement pour votre premier article</li>
-</ul>
-</div>
-<div class="offer-box">
-<h3>Développez votre visibilité avec un blog</h3>
-<p>Chaque article est une occasion de partager votre expertise et d’être découvert sur Google. Avec des contenus utiles et réguliers, votre site peut développer progressivement sa visibilité.</p>
-<h3>De l’idée à la mise en ligne</h3>
-<ol class="steps">
-<li>Vous partagez votre logo et les informations sur votre activité.</li>
-<li>Je conçois votre site et vous présente une première version.</li>
-<li>Nous ajustons les détails avant sa mise en ligne.</li>
-</ol>
-</div>
-</div>
-<h3 class="plans-title">Trois formules <span>  pour accompagner votre évolution</span></h3>
-<div class="plans">
-<div class="plan">
-<div class="plan-head"><h4>Landing page</h4><div class="plan-price">40 €</div></div>
-<div class="plan-ar">200 000 Ar</div>
-<ul>
-<li>Design responsive<span class="yes">✓</span></li>
-<li>Présentation professionnelle<span class="yes">✓</span></li>
-<li>Galerie de projets<span class="no">—</span></li>
-<li>Section compétences<span class="no">—</span></li>
-<li>Blog<span class="no">—</span></li>
-<li>Pages d’articles<span class="no">—</span></li>
-<li>Animations personnalisées<span>Simples</span></li>
-<li>Formulaire de contact<span class="yes">✓</span></li>
-<li>CV téléchargeable<span class="no">—</span></li>
-</ul>
-</div>
-<div class="plan">
-<div class="plan-head"><h4>Site Essentiel</h4><div class="plan-price">70 €</div></div>
-<div class="plan-ar">350 000 Ar</div>
-<ul>
-<li>Design responsive<span class="yes">✓</span></li>
-<li>Présentation professionnelle<span class="yes">✓</span></li>
-<li>Galerie de projets<span class="yes">✓</span></li>
-<li>Section compétences<span class="yes">✓</span></li>
-<li>Blog<span class="no">—</span></li>
-<li>Pages d’articles<span class="no">—</span></li>
-<li>Animations personnalisées<span class="">Simples</span></li>
-<li>Formulaire de contact<span class="yes">✓</span></li>
-<li>CV téléchargeable<span class="yes">✓</span></li>
-</ul>
-</div>
-<div class="plan featured">
-<span class="plan-badge">Blog inclus</span>
-<div class="plan-head"><h4>Site Professionnel</h4><div class="plan-price">130 €</div></div>
-<div class="plan-ar">650 000 Ar</div>
-<ul>
-<li>Design responsive<span class="yes">✓</span></li>
-<li>Présentation professionnelle<span class="yes">✓</span></li>
-<li>Galerie de projets<span class="yes">✓</span></li>
-<li>Section compétences<span class="yes">✓</span></li>
-<li>Blog<span class="yes">✓</span></li>
-<li>Pages d’articles<span class="yes">✓</span></li>
-<li>Animations personnalisées<span class="">Avancées</span></li>
-<li>Formulaire de contact<span class="yes">✓</span></li>
-<li>CV téléchargeable<span class="yes">✓</span></li>
-</ul>
-</div>
-</div>
-<div class="options">
-<div class="option"><strong>Hébergement</strong><b>Gratuit</b><span>avec une adresse en votre-nom.vercel.app</span></div>
-<div class="option"><strong>Nom de domaine</strong><b>15 €/an</b><span>pour avoir votre propre adresse</span></div>
-<div class="option"><strong>Maintenance</strong><b>15 €/mois</b><span>(1 mois offert)</span><br><br><span>Optionnelle : petites modifications de texte ou d’image (2 par mois), vérification que le site fonctionne, et sauvegarde du blog.</span></div>
-</div>
-<div class="faq">
-<details><summary>Et si je veux changer un texte ?</summary><p>Les modifications sont incluses pendant 30 jours.</p></details>
-<details><summary>Je ne sais pas écrire d’articles.</summary><p>Je vous montre comment publier le premier, pas à pas.</p></details>
-</div>
-<div class="offer-proof">
-<p>Ce portfolio est aussi un exemple concret de mon travail.</p>
-<a href="https://wa.me/261330128699?text=SITE" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block">Envoyer « SITE » sur WhatsApp</a>
-</div>
+<!-- SECTION 3 : OFFRE WEB -->
+<section id="votre-site" class="offer-section fade-in-section redesigned-offer">
+  <div class="redesign-section-intro">
+    <span class="redesign-kicker">03 / ACCOMPAGNEMENT WEB</span>
+    <h2 class="section-title">Vous gérez votre entreprise. <em>Je construis votre présence en ligne.</em></h2>
+    <p>Créer un site demande du temps, des compétences techniques et une réflexion sur l'expérience des visiteurs. Vous présentez votre activité ; je prends en charge sa réalisation digitale, du design à la mise en ligne.</p>
+  </div>
+
+  <div class="redesign-services-list">
+    <article class="redesign-service-row">
+      <span class="redesign-service-number">[ 01 ]</span>
+      <div class="redesign-service-copy">
+        <h3>Création de site web</h3>
+        <div class="service-tags"><span>Site vitrine</span><span>Landing page</span><span>Portfolio</span><span>Blog</span></div>
+        <p>Des sites modernes, adaptés aux mobiles et conçus pour présenter clairement votre entreprise.</p>
+      </div>
+      <div class="redesign-service-image"><img src="image/travail-illustration-josy-ratovo.png" alt="Création visuelle de Josy Ratovo" loading="lazy" decoding="async"></div>
+    </article>
+    <article class="redesign-service-row">
+      <span class="redesign-service-number">[ 02 ]</span>
+      <div class="redesign-service-copy">
+        <h3>Design & identité visuelle</h3>
+        <div class="service-tags"><span>Logo</span><span>Couleurs</span><span>Typographie</span><span>Branding</span></div>
+        <p>Une présentation cohérente qui valorise votre image et rend votre activité reconnaissable.</p>
+      </div>
+      <div class="redesign-service-image"><img src="image/affiche-grand-illustrator-josy-ratovo.png" alt="Création graphique et identité visuelle" loading="lazy" decoding="async"></div>
+    </article>
+    <article class="redesign-service-row">
+      <span class="redesign-service-number">[ 03 ]</span>
+      <div class="redesign-service-copy">
+        <h3>Fonctionnalités & intégration</h3>
+        <div class="service-tags"><span>WhatsApp</span><span>Formulaires</span><span>Galerie</span><span>SEO</span></div>
+        <p>Des fonctionnalités adaptées à vos besoins pour faciliter les échanges avec vos clients.</p>
+      </div>
+      <div class="redesign-service-image"><img src="image/ventyscreen.png" alt="Aperçu d'une interface web" loading="lazy" decoding="async"></div>
+    </article>
+  </div>
+
+  <div class="redesign-process">
+    <div class="redesign-process-heading">
+      <span class="redesign-kicker">04 / COMMENT ÇA SE PASSE ?</span>
+      <h3>De votre idée à votre <em>site en ligne.</em></h3>
+    </div>
+    <div class="redesign-process-grid">
+      <article><span>01</span><h4>Échange</h4><p>Vous me présentez votre activité, vos besoins et vos objectifs.</p></article>
+      <article><span>02</span><h4>Conception</h4><p>Je travaille sur le design, les contenus et les fonctionnalités convenues.</p></article>
+      <article><span>03</span><h4>Ajustements</h4><p>Vous découvrez une première version et me partagez vos retours.</p></article>
+      <article><span>04</span><h4>Mise en ligne</h4><p>Votre site est publié et accessible à vos visiteurs.</p></article>
+    </div>
+  </div>
+
+  <div class="redesign-pricing-heading">
+    <span class="redesign-kicker">05 / LES FORMULES</span>
+    <h3 class="plans-title">Un site adapté <span>à vos besoins.</span></h3>
+    <p>Choisissez le niveau d'accompagnement qui correspond à votre projet.</p>
+  </div>
+
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-head"><h4>Landing page</h4><div class="plan-price">40 €</div></div>
+      <div class="plan-ar">200 000 Ar</div>
+      <ul>
+        <li>Design responsive<span class="yes">✓</span></li><li>Présentation professionnelle<span class="yes">✓</span></li><li>Galerie de projets<span class="no">—</span></li><li>Section compétences<span class="no">—</span></li><li>Blog<span class="no">—</span></li><li>Pages d’articles<span class="no">—</span></li><li>Animations personnalisées<span>Simples</span></li><li>SEO<span>Basique</span></li><li>Formulaire de contact<span class="yes">✓</span></li><li>CV téléchargeable<span class="no">—</span></li>
+      </ul>
+    </div>
+    <div class="plan">
+      <div class="plan-head"><h4>Site Essentiel</h4><div class="plan-price">70 €</div></div>
+      <div class="plan-ar">350 000 Ar</div>
+      <ul>
+        <li>Design responsive<span class="yes">✓</span></li><li>Présentation professionnelle<span class="yes">✓</span></li><li>Galerie de projets<span class="yes">✓</span></li><li>Section compétences<span class="yes">✓</span></li><li>Blog<span class="no">—</span></li><li>Pages d’articles<span class="no">—</span></li><li>Animations personnalisées<span>Simples</span></li><li>SEO<span>Basique</span></li><li>Formulaire de contact<span class="yes">✓</span></li><li>CV téléchargeable<span class="yes">✓</span></li>
+      </ul>
+    </div>
+    <div class="plan featured">
+      <span class="plan-badge">Blog inclus</span>
+      <div class="plan-head"><h4>Site Professionnel</h4><div class="plan-price">130 €</div></div>
+      <div class="plan-ar">650 000 Ar</div>
+      <ul>
+        <li>Design responsive<span class="yes">✓</span></li><li>Présentation professionnelle<span class="yes">✓</span></li><li>Galerie de projets<span class="yes">✓</span></li><li>Section compétences<span class="yes">✓</span></li><li>Blog<span class="yes">✓</span></li><li>Pages d’articles<span class="yes">✓</span></li><li>Animations personnalisées<span>Avancées</span></li><li>SEO<span>Approfondi</span></li><li>Formulaire de contact<span class="yes">✓</span></li><li>CV téléchargeable<span class="yes">✓</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="options">
+    <div class="option"><strong>Hébergement</strong><b>Gratuit</b><span>avec une adresse en votre-nom.vercel.app</span></div>
+    <div class="option"><strong>Nom de domaine</strong><b>15 €/an</b><span>pour avoir votre propre adresse</span></div>
+    <div class="option"><strong>Maintenance</strong><b>15 €/mois</b><span>(1 mois offert)</span><br><br><span>Optionnelle : petites modifications de texte ou d’image (2 par mois), vérification du fonctionnement du site et sauvegarde du blog.</span></div>
+  </div>
+  <div class="faq">
+    <details><summary>Et si je veux changer un texte ?</summary><p>Les modifications sont incluses pendant 30 jours.</p></details>
+    <details><summary>Je ne sais pas écrire d’articles.</summary><p>Je vous montre comment publier le premier, pas à pas.</p></details>
+    <details><summary>Je dois fournir tous les textes et les images ?</summary><p>Nous faisons le point ensemble sur les contenus nécessaires avant de commencer le projet.</p></details>
+  </div>
+  <div class="offer-proof">
+    <p>Ce portfolio est aussi un exemple concret de mon travail.</p>
+    <a href="https://wa.me/261330128699?text=SITE" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block">Discutons de votre projet ↗</a>
+  </div>
 </section>
 
 <!-- SECTION 3 : QUI SUIS-JE -->
