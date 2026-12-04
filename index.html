@@ -819,15 +819,8 @@ textarea.form-control{min-height:145px}
 </main>
 
 <script>
-// Protection Anti-Capture
-window.addEventListener('blur',()=>{document.body.style.filter='blur(12px)'});
-window.addEventListener('focus',()=>{document.body.style.filter='none'});
-document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'&&navigator.clipboard)navigator.clipboard.writeText('')});
-document.addEventListener('keydown',e=>{
-if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey&&(e.key==='3'||e.key==='4'||e.key==='S'))){
-document.body.style.opacity='0';setTimeout(()=>{document.body.style.opacity='1'},1000);
-}
-});
+// Le site ne bloque plus les captures d’écran et ne floute plus la page
+// lorsque le visiteur change d’onglet ou d’application.
 
 // Mode sombre / clair
 const themeBtn=document.getElementById('theme-btn'),metaTheme=document.getElementById('meta-theme');
@@ -854,17 +847,71 @@ infoClose.addEventListener('click',closeInfo);
 infoModal.addEventListener('click',e=>{if(e.target===infoModal)closeInfo()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&infoModal.classList.contains('open'))closeInfo()});
 
-// Formulaire de Contact
-const contactForm=document.getElementById('contactForm'),formStatus=document.getElementById('formStatus'),submitBtn=document.getElementById('submitBtn');
-contactForm.addEventListener('submit',function(e){
-e.preventDefault();
-submitBtn.innerText="Transmission en cours...";submitBtn.disabled=true;
-fetch("https://formsubmit.co/ajax/josybratovo@gmail.com",{method:"POST",body:new FormData(this),headers:{'Accept':'application/json'}})
-.then(r=>r.json())
-.then(()=>{formStatus.style.color="#00e5ff";formStatus.innerText="✓ Signal reçu. Je vous réponds bientôt.";formStatus.style.display="block";contactForm.reset()})
-.catch(err=>{console.error("Erreur d'envoi :",err);formStatus.style.color="#ff4a4a";formStatus.innerText="⚠️ Échec de la transmission. Veuillez réessayer.";formStatus.style.display="block"})
-.finally(()=>{submitBtn.innerText="[ Envoyer le signal ]";submitBtn.disabled=false});
-});
+// Formulaire de contact — confirmation uniquement après validation du service
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+
+if (contactForm && formStatus && submitBtn) {
+  const originalButtonHTML = submitBtn.innerHTML;
+
+  contactForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    formStatus.style.display = 'none';
+    formStatus.textContent = '';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours…';
+    formStatus.setAttribute('role', 'status');
+    formStatus.setAttribute('aria-live', 'polite');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/josybratovo@gmail.com', {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
+      });
+
+      let result;
+      try {
+        result = await response.json();
+      } catch (_) {
+        throw new Error('Réponse invalide du service de formulaire.');
+      }
+
+      const accepted = result && (
+        result.success === true ||
+        result.success === 'true'
+      );
+
+      if (!response.ok || !accepted) {
+        throw new Error((result && result.message) || 'Le service n’a pas confirmé la réception.');
+      }
+
+      formStatus.style.color = '#00a878';
+      formStatus.textContent = '✓ Votre message a bien été transmis. Merci, je vous répondrai dès que possible.';
+      formStatus.style.display = 'block';
+      contactForm.reset();
+    } catch (error) {
+      console.error('Erreur d’envoi du formulaire :', error);
+      formStatus.style.color = '#ff4a4a';
+      formStatus.textContent = error.name === 'AbortError'
+        ? 'Le délai d’envoi est dépassé. Vérifiez votre connexion puis réessayez.'
+        : 'Votre message n’a pas pu être confirmé. Réessayez ou contactez-moi directement sur WhatsApp.';
+      formStatus.style.display = 'block';
+    } finally {
+      clearTimeout(timeoutId);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalButtonHTML;
+    }
+  });
+}
 
 // Menu Hamburger
 const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('nav-links');
