@@ -516,6 +516,83 @@ textarea.form-control{min-height:145px}
 @media(max-width:430px){.redesign-service-row{grid-template-columns:42px minmax(0,1fr)}.service-tags span{font-size:.66rem;padding:5px 8px}.redesign-process-grid h4{margin-top:16px}}
 </style>
 
+
+<style id="editorial-lower-sections">
+/* Direction éditoriale appliquée uniquement à partir de « Qui suis-je ».
+   Les couleurs proviennent des variables déjà définies par le site. */
+.editorial-about,.editorial-audiovisual,.editorial-cv,.editorial-contact{position:relative}
+.editorial-kicker,.editorial-index{display:block;color:var(--text-muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.editorial-heading{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:end;margin-bottom:42px}
+.editorial-heading .section-title,.editorial-contact-heading .section-title{margin:16px 0 0;max-width:15ch;color:var(--text-main)}
+.editorial-heading em,.editorial-bio em,.editorial-subhead em,.editorial-strengths em,.editorial-banner em,.editorial-cv em,.editorial-contact-note em{font-family:Georgia,serif;font-weight:400}
+.editorial-lead{max-width:430px;color:var(--text-muted);font-size:1.08rem;line-height:1.8;margin:0 0 5px}
+.editorial-about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+.editorial-bio,.editorial-skills{padding:clamp(24px,4vw,42px);border:1px solid rgba(128,150,170,.22);border-radius:22px;background:var(--bg-card)}
+.editorial-bio{background:linear-gradient(145deg,var(--bg-card),var(--bg-dark))}
+.editorial-name{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:750;line-height:1.1;margin:30px 0 24px;color:var(--text-main)}
+.editorial-name em{color:var(--blue-neon)}
+.editorial-bio p:not(.editorial-name){color:var(--text-muted);line-height:1.8;margin:0 0 15px}
+.editorial-signature{margin-top:30px;padding-top:18px;border-top:1px solid rgba(128,150,170,.22);color:var(--orange-neon);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+.editorial-subhead{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:24px}
+.editorial-subhead h3,.editorial-strengths h3{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.1;margin:0;color:var(--text-main)}
+.editorial-subhead h3 em,.editorial-strengths h3 em{color:var(--blue-neon)}
+.editorial-tool-groups{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.editorial-tool-group{min-width:0}
+.editorial-tool-category{display:flex;align-items:center;gap:10px;margin:0 0 12px;color:var(--blue-neon);font-size:.78rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+.editorial-tool-category span{color:var(--orange-neon);font-family:'Courier New',monospace;font-size:.72rem}
+.editorial-tool-list{border-top:1px solid rgba(128,150,170,.22)}
+.editorial-tool{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(128,150,170,.18)}
+.editorial-tool>span{font-size:.72rem;color:var(--orange-neon)}
+.editorial-tool strong{font-size:.98rem;color:var(--text-main);font-weight:650}
+.editorial-tool small{font-size:.78rem;color:var(--text-muted)}
+.editorial-strengths{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;margin-top:22px;padding:clamp(24px,4vw,38px);border:1px solid rgba(128,150,170,.22);border-radius:22px}
+.editorial-chips{display:flex;flex-wrap:wrap;gap:10px}
+.editorial-chips span{padding:10px 15px;border:1px solid rgba(128,150,170,.25);border-radius:30px;color:var(--text-main);font-size:.88rem}
+.editorial-banner{display:flex;justify-content:space-between;align-items:end;gap:30px;padding:clamp(28px,5vw,55px);border-radius:24px;background:var(--bg-card);border:1px solid rgba(128,150,170,.22)}
+.editorial-banner .section-title{margin:18px 0;color:var(--text-main);max-width:14ch}
+.editorial-banner .section-title em{color:var(--blue-neon)}
+.editorial-banner p{max-width:560px;color:var(--text-muted);line-height:1.8}
+.editorial-banner .btn{flex-shrink:0}
+.editorial-cv{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:30px clamp(24px,4vw,42px);border:1px solid rgba(128,150,170,.22);border-radius:22px;background:var(--bg-card)}
+.editorial-cv h2{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.12;margin:15px 0;color:var(--text-main)}
+.editorial-cv h2 em{color:var(--blue-neon)}
+.editorial-cv p{color:var(--text-muted);line-height:1.7;max-width:480px}
+.editorial-cv .cv-download-btn{flex-shrink:0}
+.editorial-contact-heading{max-width:760px;margin:0 auto 38px;text-align:center}
+.editorial-contact-heading .section-title{max-width:none}
+.editorial-contact-heading .section-title em{color:var(--blue-neon)}
+.editorial-contact-heading .contact-intro{margin:20px auto 0}
+.editorial-contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;max-width:980px;margin:auto;text-align:left}
+.editorial-contact-note{padding:clamp(24px,4vw,38px);border-radius:22px;background:var(--bg-card);border:1px solid rgba(128,150,170,.22)}
+.editorial-contact-note h3{font-size:clamp(1.7rem,3vw,2.35rem);line-height:1.08;margin:30px 0 18px;color:var(--text-main)}
+.editorial-contact-note h3 em{color:var(--orange-neon)}
+.editorial-contact-note p{color:var(--text-muted);line-height:1.8;margin-bottom:26px}
+.editorial-contact-note .btn-whatsapp{display:inline-flex}
+.editorial-contact .contact-form{margin:0;max-width:none}
+.editorial-contact .form-control{color:var(--text-main)}
+.editorial-contact .form-control::placeholder{color:var(--text-muted);opacity:.75}
+[data-theme="light"] .editorial-bio,[data-theme="light"] .editorial-skills,[data-theme="light"] .editorial-strengths,[data-theme="light"] .editorial-banner,[data-theme="light"] .editorial-cv,[data-theme="light"] .editorial-contact-note{background:#fff;border-color:rgba(16,34,53,.14);box-shadow:0 14px 38px rgba(16,34,53,.055)}
+[data-theme="light"] .editorial-bio p:not(.editorial-name),[data-theme="light"] .editorial-lead,[data-theme="light"] .editorial-tool small,[data-theme="light"] .editorial-cv p,[data-theme="light"] .editorial-banner p,[data-theme="light"] .editorial-contact-note p{color:#526579}
+[data-theme="light"] .editorial-tool strong,[data-theme="light"] .editorial-name,[data-theme="light"] .editorial-subhead h3,[data-theme="light"] .editorial-strengths h3,[data-theme="light"] .editorial-cv h2,[data-theme="light"] .editorial-contact-note h3{color:#102235}
+[data-theme="light"] .editorial-chips span{color:#24384b;border-color:rgba(16,34,53,.18);background:#f7f9fc}
+@media(max-width:760px){
+ .editorial-heading,.editorial-about-grid,.editorial-strengths,.editorial-contact-layout{grid-template-columns:1fr}
+ .editorial-heading{gap:18px}
+ .editorial-subhead{display:block}.editorial-subhead h3{margin-top:16px}
+ .editorial-banner,.editorial-cv{align-items:flex-start;flex-direction:column}
+ .editorial-banner .btn,.editorial-cv .cv-download-btn{width:100%;justify-content:center}
+ .editorial-contact-heading{text-align:left}
+ .editorial-contact-heading .section-title{margin-left:0}
+ .editorial-contact-heading .contact-intro{margin-left:0}
+}
+@media(max-width:430px){
+ .editorial-tool-groups{grid-template-columns:1fr;gap:22px}
+ .editorial-tool{grid-template-columns:30px 1fr auto;gap:8px}
+ .editorial-tool strong{font-size:.9rem}
+ .editorial-tool small{font-size:.7rem}
+ .editorial-chips span{font-size:.8rem;padding:9px 12px}
+}
+</style>
 </head>
 <body>
 
@@ -737,84 +814,119 @@ textarea.form-control{min-height:145px}
   </div>
 </section>
 
-<!-- SECTION 3 : QUI SUIS-JE -->
-<section id="qui-suis-je" class="about-section fade-in-section">
-<h2 class="section-title">Un regard créatif, une approche polyvalente.</h2>
-<div class="about-grid">
-<div class="about-bio">
-<p>Je m’appelle <strong>Josia Ratovoarison</strong>. On m’appelle Josy.</p>
-<p>Je développe des compétences en création web, design graphique et montage vidéo.</p>
-<p>J’utilise différents outils créatifs, notamment <strong>CapCut</strong>, Photoshop et Premiere Pro, pour donner forme aux idées.</p>
-<p>J’aime transformer une idée en projet concret, avec une attention particulière à l’expérience visuelle et aux détails.</p>
-</div>
-<div class="skills-container">
-<h3>Logiciels & Outils</h3>
-<div class="tools-grid">
-<div class="tool expert"><span class="tool-icon">Cc</span><div><span class="tool-name">CapCut</span><span class="tool-level">Expert</span></div></div>
-<div class="tool"><span class="tool-icon">Ps</span><div><span class="tool-name">Photoshop</span><span class="tool-level">Avancé</span></div></div>
-<div class="tool"><span class="tool-icon">Pr</span><div><span class="tool-name">Premiere Pro</span><span class="tool-level">Avancé</span></div></div>
-<div class="tool"><span class="tool-icon">Ai</span><div><span class="tool-name">Illustrator</span><span class="tool-level">Intermédiaire</span></div></div>
-<div class="tool"><span class="tool-icon">Lr</span><div><span class="tool-name">Lightroom</span><span class="tool-level">Intermédiaire</span></div></div>
-<div class="tool"><span class="tool-icon">Ae</span><div><span class="tool-name">After Effects</span><span class="tool-level">En progression</span></div></div>
-</div>
-</div>
-</div>
+<!-- SECTION : QUI SUIS-JE -->
+<section id="qui-suis-je" class="about-section fade-in-section editorial-about">
+  <div class="editorial-heading">
+    <div>
+      <span class="editorial-kicker">06 / À PROPOS</span>
+      <h2 class="section-title">Derrière chaque projet,<br><em>une intention.</em></h2>
+    </div>
+    <p class="editorial-lead">Je suis Josy Ratovo. Je transforme les idées en expériences visuelles et digitales, avec une attention particulière portée aux détails.</p>
+  </div>
 
-<div class="soft-skills-container">
-<h3>Aptitudes & Atouts</h3>
-<div class="soft-skills-grid">
-<span class="soft-chip"><b>01</b>Esprit d'analyse</span>
-<span class="soft-chip"><b>02</b>Persévérance</span>
-<span class="soft-chip"><b>03</b>Créativité</span>
-<span class="soft-chip"><b>04</b>Autonomie</span>
-<span class="soft-chip"><b>05</b>Sens du détail</span>
-<span class="soft-chip"><b>06</b>Travail en équipe</span>
-</div>
-</div>
+  <div class="editorial-about-grid">
+    <div class="editorial-bio">
+      <span class="editorial-index">[ QUI SUIS-JE ]</span>
+      <p class="editorial-name">Josia <em>Ratovoarison</em></p>
+      <p>On m’appelle Josy. Je développe des compétences en création web, design graphique et montage vidéo.</p>
+      <p>J’utilise des outils comme CapCut, Photoshop et Premiere Pro pour donner forme aux idées, de la première intention jusqu’au rendu final.</p>
+      <p>J’aime comprendre un besoin, chercher la bonne approche et construire quelque chose de clair, utile et soigné.</p>
+      <div class="editorial-signature">Créer. Construire. Faire évoluer.</div>
+    </div>
+
+    <div class="editorial-skills">
+      <div class="editorial-subhead">
+        <span class="editorial-index">[ 01 — OUTILS ]</span>
+        <h3>Les outils que<br><em>j’utilise.</em></h3>
+      </div>
+      <div class="editorial-tool-groups">
+        <div class="editorial-tool-group">
+          <h4 class="editorial-tool-category"><span>I</span> Développement web</h4>
+          <div class="editorial-tool-list">
+            <div class="editorial-tool"><span>01</span><strong>HTML5</strong><small>Avancé</small></div>
+            <div class="editorial-tool"><span>02</span><strong>CSS3</strong><small>Avancé</small></div>
+            <div class="editorial-tool"><span>03</span><strong>JavaScript</strong><small>Intermédiaire</small></div>
+            <div class="editorial-tool"><span>04</span><strong>Firebase</strong><small>En progression</small></div>
+          </div>
+        </div>
+
+        <div class="editorial-tool-group">
+          <h4 class="editorial-tool-category"><span>II</span> Montage vidéo & motion design</h4>
+          <div class="editorial-tool-list">
+            <div class="editorial-tool"><span>01</span><strong>CapCut</strong><small>Expert</small></div>
+            <div class="editorial-tool"><span>02</span><strong>Premiere Pro</strong><small>Avancé</small></div>
+            <div class="editorial-tool"><span>03</span><strong>After Effects</strong><small>En progression</small></div>
+          </div>
+        </div>
+
+        <div class="editorial-tool-group">
+          <h4 class="editorial-tool-category"><span>III</span> Design graphique</h4>
+          <div class="editorial-tool-list">
+            <div class="editorial-tool"><span>01</span><strong>Photoshop</strong><small>Avancé</small></div>
+            <div class="editorial-tool"><span>02</span><strong>Illustrator</strong><small>Intermédiaire</small></div>
+            <div class="editorial-tool"><span>03</span><strong>Lightroom</strong><small>Intermédiaire</small></div>
+          </div>
+        </div>
+
+        
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="editorial-strengths">
+    <div><span class="editorial-index">[ 02 — MA FAÇON DE TRAVAILLER ]</span><h3>Ce qui guide<br><em>mon travail.</em></h3></div>
+    <div class="editorial-chips">
+      <span>Esprit d’analyse</span><span>Persévérance</span><span>Créativité</span>
+      <span>Autonomie</span><span>Sens du détail</span><span>Travail en équipe</span>
+    </div>
+  </div>
 </section>
 
-<!-- SECTION 4 : PRODUCTION AUDIOVISUELLE -->
-<section id="audiovisuel" class="objective-section fade-in-section">
-<h2 class="section-title" style="text-align:center">Donnez plus d’impact à votre communication.</h2>
-<div class="objective-content">
-<p>Des vidéos rythmées, des teasers et des créations visuelles pour enrichir votre présence en ligne et valoriser votre marque.</p>
-<div style="text-align:center;margin-top:24px">
-<a href="vidéo.html" class="btn btn-primary" style="display:inline-block;width:auto;padding:12px 30px">Voir mes vidéos</a>
-</div>
-</div>
+<!-- SECTION : AUDIOVISUEL -->
+<section id="audiovisuel" class="objective-section fade-in-section editorial-audiovisual">
+  <div class="editorial-banner">
+    <div>
+      <span class="editorial-kicker">07 / AU-DELÀ DU WEB</span>
+      <h2 class="section-title">L’image donne<br><em>du relief aux idées.</em></h2>
+      <p>Montage vidéo, teasers et créations visuelles : une approche audiovisuelle pour enrichir votre communication et donner du caractère à votre marque.</p>
+    </div>
+    <a href="vidéo.html" class="btn btn-primary">Découvrir mes vidéos <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 
 <!-- CV -->
-<section class="cv-download-section">
-<div class="cv-container">
-<div class="cv-info">
-<div class="cv-icon-box">📄</div>
-<div class="cv-text">
-<h3>Mon parcours créatif</h3>
-<p>Découvrez mon parcours, mes compétences et les outils que j’utilise.</p>
-</div>
-</div>
-<a href="pdf/Cv-Josy-ratovo.pdf" download="CvJosyratovo.pdf" class="cv-download-btn"><span>Télécharger mon CV</span></a>
-</div>
+<section class="cv-download-section editorial-cv">
+  <div class="editorial-cv-copy">
+    <span class="editorial-kicker">08 / MON PARCOURS</span>
+    <h2>Un aperçu de mon<br><em>parcours créatif.</em></h2>
+    <p>Retrouvez mon parcours, mes compétences et les outils que j’utilise dans un seul document.</p>
+  </div>
+  <a href="pdf/Cv-Josy-ratovo.pdf" download="CvJosyratovo.pdf" class="cv-download-btn">Télécharger mon CV <span aria-hidden="true">↓</span></a>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="contact-section fade-in-section">
-
-<p class="contact-intro">Parlez-moi de votre projet et de ce que vous souhaitez développer. Imaginons ensemble la prochaine étape.</p>
-<form class="contact-form" id="contactForm">
-<div class="form-group"><label for="name">Votre nom</label><input type="text" id="name" name="name" class="form-control" required placeholder="Ex: Jean Dupont"></div>
-<div class="form-group"><label for="email">Votre adresse e-mail</label><input type="email" id="email" name="email" class="form-control" required placeholder="Ex: nom@domaine.com"></div>
-<div class="form-group"><label for="message">Parlez-moi de votre projet</label><textarea id="message" name="message" class="form-control" required placeholder="Ex. : Je souhaite créer un site web pour présenter mon entreprise et mes services."></textarea></div>
-<button type="submit" class="btn-submit" id="submitBtn">Envoyer ma demande <span aria-hidden="true">↗</span></button>
-<div class="form-status" id="formStatus"></div>
-</form>
-<div class="whatsapp-container">
-<a href="https://wa.me/261330128699" target="_blank" rel="noopener" class="btn-whatsapp">
-<svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-<span>Échanger sur WhatsApp</span>
-</a>
-</div>
+<section id="contact" class="contact-section fade-in-section editorial-contact">
+  <div class="editorial-contact-heading">
+    <span class="editorial-kicker">09 / PARLONS DE VOTRE PROJET</span>
+    <h2 class="section-title">Une idée en tête ?<br><em>Construisons-la.</em></h2>
+    <p class="contact-intro">Décrivez-moi ce que vous souhaitez créer ou améliorer. Je vous répondrai pour échanger sur votre besoin et les prochaines étapes.</p>
+  </div>
+  <div class="editorial-contact-layout">
+    <div class="editorial-contact-note">
+      <span class="editorial-index">[ PRENONS CONTACT ]</span>
+      <h3>Chaque projet<br>commence par<br><em>une conversation.</em></h3>
+      <p>Site web, identité visuelle ou création audiovisuelle : expliquez-moi votre idée, même si elle n’est pas encore totalement définie.</p>
+      <a href="https://wa.me/261330128699" target="_blank" rel="noopener" class="btn-whatsapp">Échanger sur WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <div class="form-group"><label for="name">Votre nom</label><input type="text" id="name" name="name" class="form-control" required placeholder="Ex. : Jean Dupont"></div>
+      <div class="form-group"><label for="email">Votre adresse e-mail</label><input type="email" id="email" name="email" class="form-control" required placeholder="nom@domaine.com"></div>
+      <div class="form-group"><label for="message">Parlez-moi de votre projet</label><textarea id="message" name="message" class="form-control" required placeholder="Que souhaitez-vous créer ?"></textarea></div>
+      <button type="submit" class="btn-submit" id="submitBtn">Envoyer ma demande <span aria-hidden="true">↗</span></button>
+      <div class="form-status" id="formStatus" aria-live="polite"></div>
+    </form>
+  </div>
 </section>
 </main>
 
