@@ -965,8 +965,447 @@ textarea.form-control{min-height:145px}
   </div>
 </section>
 </main>
-
 <script>
+// Le site ne bloque plus les captures d’écran et ne floute plus la page
+// lorsque le visiteur change d’onglet ou d’application.
+
+// Mode sombre / clair
+const themeBtn=document.getElementById('theme-btn'),metaTheme=document.getElementById('meta-theme');
+function applyTheme(t){
+if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');
+themeBtn.setAttribute('aria-label',t==='light'?'Passer en mode sombre':'Passer en mode clair');
+if(metaTheme)metaTheme.setAttribute('content',t==='light'?'#f4f7fb':'#0a0a0a');
+}
+applyTheme(document.documentElement.getAttribute('data-theme')==='light'?'light':'dark');
+themeBtn.addEventListener('click',()=>{
+const next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+document.documentElement.classList.add('theme-anim');
+applyTheme(next);
+try{localStorage.setItem('theme',next)}catch(e){}
+setTimeout(()=>document.documentElement.classList.remove('theme-anim'),400);
+});
+
+// Fenêtre d'information (icône "i")
+const infoBtn=document.getElementById('info-btn'),infoModal=document.getElementById('info-modal'),infoClose=document.getElementById('info-close');
+function openInfo(){infoModal.classList.add('open');document.body.classList.add('modal-open');infoClose.focus()}
+function closeInfo(){infoModal.classList.remove('open');document.body.classList.remove('modal-open');infoBtn.focus()}
+infoBtn.addEventListener('click',openInfo);
+infoClose.addEventListener('click',closeInfo);
+infoModal.addEventListener('click',e=>{if(e.target===infoModal)closeInfo()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&infoModal.classList.contains('open'))closeInfo()});
+
+// Formulaire de contact — confirmation uniquement après validation du service
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+
+if (contactForm && formStatus && submitBtn) {
+  const originalButtonHTML = submitBtn.innerHTML;
+
+  contactForm.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    if (!contactForm.reportValidity()) return;
+
+    formStatus.style.display = 'none';
+    formStatus.textContent = '';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours…';
+    formStatus.setAttribute('role', 'status');
+    formStatus.setAttribute('aria-live', 'polite');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/josybratovo@gmail.com', {
+        method: 'POST',
+        body: new FormData(contactForm),
+        headers: { 'Accept': 'application/json' },
+        signal: controller.signal
+      });
+
+      let result;
+      try {
+        result = await response.json();
+      } catch (_) {
+        throw new Error('Réponse invalide du service de formulaire.');
+      }
+
+      const accepted = result && (
+        result.success === true ||
+        result.success === 'true'
+      );
+
+      if (!response.ok || !accepted) {
+        throw new Error((result && result.message) || 'Le service n’a pas confirmé la réception.');
+      }
+
+      formStatus.style.color = '#00a878';
+      formStatus.textContent = '✓ Votre message a bien été transmis. Merci, je vous répondrai dès que possible.';
+      formStatus.style.display = 'block';
+      contactForm.reset();
+    } catch (error) {
+      console.error('Erreur d’envoi du formulaire :', error);
+      formStatus.style.color = '#ff4a4a';
+      formStatus.textContent = error.name === 'AbortError'
+        ? 'Le délai d’envoi est dépassé. Vérifiez votre connexion puis réessayez.'
+        : 'Votre message n’a pas pu être confirmé. Réessayez ou contactez-moi directement sur WhatsApp.';
+      formStatus.style.display = 'block';
+    } finally {
+      clearTimeout(timeoutId);
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalButtonHTML;
+    }
+  });
+}
+
+// Menu Hamburger
+const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('nav-links');
+hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navLinks.classList.toggle('active')});
+document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>{hamburger.classList.remove('active');navLinks.classList.remove('active')}));
+
+// Les interactions liées aux anciens blocs Venty / carrousel ont été retirées :
+// cette version du portfolio présente les réalisations dans une grille simple.
+
+// Animations au scroll
+const sectionObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+}else{
+entry.target.classList.remove('visible');
+}
+});
+},{threshold:.1,rootMargin:"0px 0px -50px 0px"});
+document.querySelectorAll('.fade-in-section').forEach(s=>sectionObserver.observe(s));
+</script>
+
+<!-- FIREBASE & LIKES -->
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+apiKey:"AIzaSyCBv8OFQyvjvSwYvPKS6A-Nc936I2ag8y8",
+authDomain:"portfolio-josy.firebaseapp.com",
+projectId:"portfolio-josy",
+storageBucket:"portfolio-josy.firebasestorage.app",
+messagingSenderId:"49013469804",
+appId:"1:49013469804:web:5a72c64ddc9652cdf71e49",
+measurementId:"G-TQ2EWFFFQJ"
+});
+const db=firebase.firestore();
+
+async function handleLike(container,projectId){
+const icon=container.querySelector('i'),countSpan=container.querySelector('.heart-count'),btn=container.querySelector('button');
+const projectRef=db.collection('projects').doc(projectId);
+if(localStorage.getItem('liked_'+projectId)){alert("Vous avez déjà liké ce projet ! Merci !");return}
+try{
+await projectRef.set({likes:firebase.firestore.FieldValue.increment(1)},{merge:true});
+localStorage.setItem('liked_'+projectId,'true');
+container.classList.remove('unliked');
+if(icon){icon.classList.remove('far');icon.classList.add('fas')}
+if(btn){btn.style.transform='scale(1.4)';setTimeout(()=>btn.style.transform='',200)}
+if(countSpan)countSpan.innerText=(parseInt(countSpan.innerText)||0)+1;
+}catch(err){console.error("Erreur lors du like :",err)}
+}
+
+async function loadLikesOnStartup(){
+try{
+const snap=await db.collection('projects').get();
+snap.forEach(doc=>{
+const card=document.getElementById(doc.id);
+if(!card)return;
+const container=card.querySelector('.heart-reaction-container'),countSpan=card.querySelector('.heart-count'),icon=card.querySelector('.heart-reaction-container i');
+if(countSpan)countSpan.innerText=doc.data().likes||0;
+if(container&&localStorage.getItem('liked_'+doc.id)){
+container.classList.remove('unliked');
+if(icon){icon.classList.remove('far');icon.classList.add('fas')}
+}
+});
+}catch(err){console.error("Erreur lors du chargement des likes :",err)}
+}
+document.addEventListener('DOMContentLoaded',loadLikesOnStartup);
+</script>
+
+<script id="josy-hero-interactions">
+(function(){
+  const stage=document.getElementById('josyStage');
+  if(!stage||stage.dataset.v2)return;
+  stage.dataset.v2='1';
+  const $=s=>stage.querySelector(s), $$=s=>[...stage.querySelectorAll(s)];
+  const chips=$$('.chip'), slots=$$('.slot'), avatar=$('.josy-avatar');
+  const bubble=$('#josyBubble'), bubbleText=bubble.querySelector('span');
+  const ball=$('#josyBall'), roll=ball.querySelector('.ball-roll');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+  const num=(el,k)=>+el.style.getPropertyValue(k);
+  const setPos=(el,x,y)=>{el.style.setProperty('--x',x);el.style.setProperty('--y',y)};
+  const home=new Map(chips.map(c=>[c,[num(c,'--x'),num(c,'--y')]]));
+  let held=null,dx=0,dy=0,target=-1;
+
+  /* ---------- Bulle + humeur ---------- */
+  function say(t){
+    if(bubbleText.textContent===t)return;
+    bubbleText.textContent=t;
+    bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
+  }
+  function refresh(){
+    const done=chips.every(c=>c.dataset.slot!==undefined);
+    avatar.dataset.mood=done?'happy':'tense';
+    say(held?'Drop it in a square':done?'Thanks!':'Hold to organize');
+  }
+
+  /* ---------- Carrés ---------- */
+  function freeSlot(c){
+    if(c.dataset.slot===undefined)return;
+    const s=slots[+c.dataset.slot];
+    s.classList.remove('is-filled');
+    delete c.dataset.slot;
+  }
+  function settle(c){
+    c.classList.add('is-settling');
+    clearTimeout(c._t);
+    c._t=setTimeout(()=>c.classList.remove('is-settling'),420);
+  }
+  function put(c,i){
+    freeSlot(c);
+    const s=slots[i];
+    s.classList.add('is-filled');
+    c.dataset.slot=i;
+    setPos(c,num(s,'--x'),num(s,'--y'));
+    settle(c);
+  }
+  function sendHome(c){freeSlot(c);setPos(c,...home.get(c));settle(c)}
+  function nearestFree(c,r){
+    const cx=num(c,'--x')/100*r.width, cy=num(c,'--y')/100*r.height;
+    let best=-1,bd=1e9;
+    slots.forEach((s,i)=>{
+      if(s.classList.contains('is-filled'))return;
+      const d=Math.hypot(num(s,'--x')/100*r.width-cx,num(s,'--y')/100*r.height-cy);
+      if(d<bd){bd=d;best=i}
+    });
+    return bd<r.width*.24?best:-1;
+  }
+
+  /* ---------- Glisser-déposer ---------- */
+  chips.forEach(c=>{
+    c.addEventListener('pointerdown',e=>{
+      if(e.button>0)return;
+      e.preventDefault();
+      const r=stage.getBoundingClientRect();
+      held=c;freeSlot(c);
+      c.classList.remove('is-settling');
+      c.classList.add('is-held');
+      stage.classList.add('is-holding');
+      c.setPointerCapture(e.pointerId);
+      dx=(e.clientX-r.left)/r.width*100-num(c,'--x');
+      dy=(e.clientY-r.top)/r.height*100-num(c,'--y');
+      refresh();
+    });
+    c.addEventListener('pointermove',e=>{
+      if(held!==c)return;
+      const r=stage.getBoundingClientRect();
+      setPos(c,clamp((e.clientX-r.left)/r.width*100-dx,9,91),clamp((e.clientY-r.top)/r.height*100-dy,5,95));
+      target=nearestFree(c,r);
+      slots.forEach((s,k)=>s.classList.toggle('is-target',k===target));
+    });
+    const end=()=>{
+      if(held!==c)return;
+      const t=target;held=null;target=-1;
+      c.classList.remove('is-held');
+      stage.classList.remove('is-holding');
+      slots.forEach(s=>s.classList.remove('is-target'));
+      t>=0?put(c,t):sendHome(c);
+      refresh();
+    };
+    c.addEventListener('pointerup',end);
+    c.addEventListener('pointercancel',end);
+    c.addEventListener('animationend',()=>c.classList.add('rose'));
+    // Clavier : Entrée / Espace = envoyer au premier carré libre (ou renvoyer)
+    c.addEventListener('keydown',e=>{
+      if(e.key!=='Enter'&&e.key!==' ')return;
+      e.preventDefault();
+      if(c.dataset.slot!==undefined)sendHome(c);
+      else{const i=slots.findIndex(s=>!s.classList.contains('is-filled'));if(i>=0)put(c,i)}
+      refresh();
+    });
+  });
+
+  /* ---------- Apparition + reset ---------- */
+  const live=()=>stage.classList.add('is-live');
+  if(reduce)live();
+  else new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){live();ob.disconnect()}},{threshold:.35}).observe(stage);
+
+  $('#resetStickers').addEventListener('click',()=>{
+    chips.forEach(c=>{freeSlot(c);setPos(c,...home.get(c));c.classList.remove('rose','is-settling')});
+    stage.classList.remove('is-live');void stage.offsetWidth;
+    requestAnimationFrame(live);
+    refresh();
+  });
+
+  /* ---------- Ballon : physique ---------- */
+  const R={x:0,y:0,vx:0,vy:0,a:0};
+  let W=0,H=0,r=0,gx=0,gy=1,raf=0,last=0,vis=true,inited=false;
+  const draw=()=>{
+    ball.style.transform=`translate3d(${R.x-r}px,${R.y-r}px,0)`;
+    roll.setAttribute('transform',`rotate(${R.a*57.2958} 50 50)`);
+  };
+  function measure(){
+    W=stage.clientWidth;H=stage.clientHeight;r=ball.offsetWidth/2;
+    if(!inited){R.x=W*.84;R.y=H-r;inited=true}
+    R.x=clamp(R.x,r,W-r);R.y=clamp(R.y,r,H-r);draw();
+  }
+  function step(t){
+    const dt=Math.min((t-last)/1000||.016,.034);last=t;
+    const G=3.1*H, floor=H-r, onFloor=R.y>=floor-.5;
+    R.vx+=gx*G*dt;R.vy+=gy*G*dt;
+    R.vx*=1-(onFloor?1.6:.25)*dt;
+    R.x+=R.vx*dt;R.y+=R.vy*dt;
+    if(R.x<r){R.x=r;R.vx=-R.vx*.55}else if(R.x>W-r){R.x=W-r;R.vx=-R.vx*.55}
+    if(R.y<r){R.y=r;R.vy=-R.vy*.55}
+    else if(R.y>floor){R.y=floor;R.vy=Math.abs(R.vy)<60?0:-R.vy*.58}
+    R.a+=R.vx/r*dt;
+    draw();
+    const still=Math.hypot(R.vx,R.vy)<4&&Math.abs(gx*G)<60&&(R.y>=floor-.5||gy*G<60);
+    raf=(still||!vis)?0:requestAnimationFrame(step);
+  }
+  function kick(){if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(step)}}
+  new ResizeObserver(measure).observe(stage);
+  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis)kick()}).observe(stage);
+
+  /* ---------- Ballon : mouvement du téléphone (inclinaison + secousses) ---------- */
+  function onTilt(e){
+    if(e.gamma==null&&e.beta==null)return;
+    const g=clamp(e.gamma||0,-90,90)*Math.PI/180, b=clamp(e.beta||0,-90,90)*Math.PI/180;
+    gx+=(Math.sin(g)-gx)*.25;gy+=(Math.sin(b)-gy)*.25;
+    kick();
+  }
+  function onMotion(e){
+    const a=e.acceleration;
+    if(!a||(a.x==null&&a.y==null))return;
+    const ax=a.x||0, ay=a.y||0;
+    if(Math.hypot(ax,ay)<1.5)return;           // ignore les petits tremblements de la main
+    R.vx=clamp(R.vx-ax*H*.05,-3*H,3*H);         // le ballon part à l'opposé de ton geste
+    R.vy=clamp(R.vy+ay*H*.05,-3*H,3*H);
+    kick();
+  }
+  const tiltBtn=$('#tiltBtn');
+  const listen=()=>{addEventListener('deviceorientation',onTilt);addEventListener('devicemotion',onMotion)};
+  if(!reduce&&('DeviceOrientationEvent' in window||'DeviceMotionEvent' in window)){
+    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
+      tiltBtn.hidden=false; // iPhone : l'autorisation doit venir d'un geste
+      tiltBtn.addEventListener('click',async()=>{
+        try{
+          const s=await DeviceOrientationEvent.requestPermission();
+          if(s==='granted'){listen();tiltBtn.hidden=true}
+          else tiltBtn.textContent='Motion blocked';
+        }catch(_){tiltBtn.textContent='Motion unavailable'}
+      });
+    }else listen();
+  }
+
+  /* ---------- Ballon : rebond selon la force ---------- */
+  let t0=0,pmax=0,ptype='',startX=0,startY=0,lastX=0,lastY=0,dragged=false;
+  ball.addEventListener('pointerdown',e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    t0=performance.now();pmax=e.pressure;ptype=e.pointerType;
+    startX=lastX=e.clientX;startY=lastY=e.clientY;dragged=false;
+    ball.classList.add('is-charging');
+    try{ball.setPointerCapture(e.pointerId)}catch(_){}
+    e.preventDefault();
+  });
+  ball.addEventListener('pointermove',e=>{
+    if(!t0)return;
+    pmax=Math.max(pmax,e.pressure||0);
+    const dx=e.clientX-lastX,dy=e.clientY-lastY;
+    if(Math.hypot(e.clientX-startX,e.clientY-startY)>7)dragged=true;
+    if(dragged){
+      /* Sur téléphone, glisser le ballon le fait réellement rouler, sans capteur de mouvement. */
+      R.vx=clamp(R.vx+dx*H*.035,-2.8*H,2.8*H);
+      R.vy=clamp(R.vy+dy*H*.035,-2.8*H,2.8*H);
+      R.a+=dx/Math.max(1,r);
+      kick();
+    }
+    lastX=e.clientX;lastY=e.clientY;
+  });
+  ball.addEventListener('pointerup',()=>{
+    if(!t0)return;
+    ball.classList.remove('is-charging');
+    const dur=performance.now()-t0;t0=0;
+    if(dragged){
+      /* Conserve l'élan du geste : le ballon continue à rouler après le relâchement. */
+      R.vx=clamp(R.vx,-2.8*H,2.8*H);
+      R.vy=clamp(R.vy,-2.8*H,2.8*H);
+    }else{
+      const real=(ptype==='pen'||ptype==='touch')&&pmax>0&&pmax!==1&&pmax!==.5;
+      const f=clamp(real?pmax:dur/650,.05,1);
+      R.vy=-2.43*H*(.28+.72*f);
+      R.vx+=(Math.random()-.5)*H*.4*f;
+    }
+    kick();
+  });
+  ball.addEventListener('pointercancel',()=>{t0=0;ball.classList.remove('is-charging')});
+
+  refresh();
+})();
+</script>
+
+<script id="social-battery-motion-js">
+(function(){
+  if(document.getElementById('socialRoute'))return;
+  const route=document.createElement('div');
+  route.id='socialRoute';route.className='social-route';route.setAttribute('aria-hidden','true');
+  route.innerHTML=`<svg viewBox="0 0 100 100" preserveAspectRatio="none">
+    <path class="social-route-progress" id="socialRouteProgress" d="M82 3 C82 13 84 19 72 23 L25 28 C9 30 9 43 25 44 L73 46 C91 47 91 61 74 63 L25 66 C9 68 10 81 26 82 L73 84 C87 85 87 93 84 98"/>
+  </svg>
+  <span class="social-route-battery"><svg viewBox="0 0 18 30"><rect class="battery-cap" x="6" y=".5" width="6" height="3" rx="1"/><rect class="battery-outline" x="1.5" y="4" width="15" height="25" rx="3"/><rect class="battery-charge" id="socialRouteCharge" x="4" y="6.5" width="10" height="20" rx="1.5"/></svg></span>`;
+  document.body.appendChild(route);
+  const path=route.querySelector('#socialRouteProgress');
+  const battery=route.querySelector('.social-route-battery');
+  const charge=route.querySelector('#socialRouteCharge');
+  const destination=document.getElementById('socialBatteryDestination');
+  const finalBattery=document.getElementById('socialBatteryFinal');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let length=1, ticking=false;
+  function measure(){length=path.getTotalLength();update()}
+  function update(){
+    ticking=false;
+    /* La batterie termine son trajet lorsque la section "My social battery is low" arrive à l'écran,
+       et non au tout dernier pixel de la page (important sur mobile). */
+    const destinationTop=destination ? destination.getBoundingClientRect().top + window.scrollY : document.documentElement.scrollHeight;
+    const endScroll=Math.max(1,destinationTop-window.innerHeight*.52);
+    const progress=Math.min(1,Math.max(0,window.scrollY/endScroll));
+    const level=Math.max(.04,1-progress*.96);
+    /* Le chemin n'existe visuellement que derrière la batterie : aucune ligne au chargement. */
+    path.style.strokeDasharray=length;
+    path.style.strokeDashoffset=length*(1-progress);
+    const point=path.getPointAtLength(length*progress);
+    const box=route.getBoundingClientRect();
+    battery.style.left=(point.x/100*box.width)+'px';
+    battery.style.top=(point.y/100*box.height)+'px';
+    const h=20*level;
+    charge.setAttribute('height',h.toFixed(2));
+    charge.setAttribute('y',(26.5-h).toFixed(2));
+    route.dataset.state=level>.35?'ok':level>.15?'mid':'low';
+    if(progress>=.995){
+      route.style.opacity='0';
+      if(destination)destination.classList.add('is-arrived');
+    }else{
+      route.style.opacity='';
+      if(destination)destination.classList.remove('is-arrived');
+    }
+    if(finalBattery)finalBattery.querySelector('.social-battery-final-fill').style.width=(level*100)+'%';
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',measure);
+  window.addEventListener('load',measure);
+  if(reduce){route.style.opacity='.45'}
+  measure();
+})();
+</script>
+
 <script id="carousel-3s">
 (function(){
   const slides=[...document.querySelectorAll('#carousel3d .slide-card-3d')];
@@ -997,3 +1436,4 @@ textarea.form-control{min-height:145px}
 </script>
 </body>
 </html>
+
