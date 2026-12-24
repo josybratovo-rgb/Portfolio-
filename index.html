@@ -365,7 +365,6 @@ h1,h2,h3,h4{letter-spacing:-.035em;line-height:1.05;font-weight:700}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="theme.css">
 <style id="site-refresh-overrides">
 /* ===== Nouvelle direction visuelle : web studio ===== */
 :root{--bg-dark:#07111d;--bg-card:#0d1b2a;--blue-neon:#27b8e0;--blue-glow:#55d7f5;--orange-neon:#ff7a1a;--orange-glow:#ff9a50;--text-muted:#a9bbcd}
@@ -476,7 +475,7 @@ textarea.form-control{min-height:145px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade-in-section{transition:none}.hero-name,.hero{animation:none}.dot{animation:none}}
 
 </style>
-<script src="theme.js"></script>
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 
 <style id="redesigned-body-styles">
 .redesigned-intro,.redesigned-offer{position:relative}
@@ -747,26 +746,175 @@ textarea.form-control{min-height:145px}
 [data-theme="light"] .lp-mock{background:linear-gradient(145deg,#e8f1f8,#dbe9f3)}
 [data-theme="light"] .lp-mock span,[data-theme="light"] .lp-mock i{background:rgba(16,34,53,.18)}
 </style>
+<style id="jn-css">
+.jn{position:sticky;top:0;z-index:1200;background:#07111d;border-bottom:1px solid rgba(148,190,220,.14);font-family:Inter,system-ui,sans-serif}
+.jn .jn-in{max-width:1160px;margin:0 auto;display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 18px!important}
+.jn-logo{margin-right:auto;color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none;letter-spacing:-.04em}
+.jn-logo span{color:#27b8e0}
+.jn-links{display:flex;gap:22px;overflow-x:auto}
+.jn-links a{color:#a9bbcd;text-decoration:none;font-weight:600;font-size:.92rem;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
+.jn-links a:hover,.jn-links a[aria-current]{color:#fff;border-color:#ff7a1a}
+@media(max-width:700px){.jn-links{order:3;width:100%;justify-content:space-between;gap:12px}}
+[data-theme="light"] .jn{background:#f3f7fb;border-color:rgba(16,34,53,.12)}
+[data-theme="light"] .jn-logo,[data-theme="light"] .jn-links a:hover,[data-theme="light"] .jn-links a[aria-current]{color:#102235}
+[data-theme="light"] .jn-links a{color:#526579}
+</style>
+<style>body{padding-top:0;overflow-x:clip}html{scroll-padding-top:100px}
+.x{max-width:860px;margin:0 auto;padding:56px 0}.x h2{font-size:clamp(1.8rem,5vw,2.8rem);margin-bottom:18px}.x h3{margin:30px 0 8px;font-size:1.25rem}.x p{color:var(--text-muted);margin-bottom:12px}.x a{color:var(--blue-neon)}
+.x3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}.x ul{padding-left:18px}.x li{margin-bottom:6px}</style>
+<style>.josy-hero .josy-stage .art{position:absolute;inset:3% 4% 11%;width:92%;height:86%}
+.art .head{animation:head 6s steps(12) infinite}.art .rec{animation:rec 1.2s steps(2) infinite}
+@keyframes head{to{transform:translateX(304px)}}@keyframes rec{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.art .head,.art .rec{animation:none}}</style>
+<style>.jn-theme{width:36px;height:36px;border-radius:50%;border:1.5px solid #27b8e0;background:transparent;color:#27b8e0;font-size:18px;cursor:pointer;flex:none}</style>
+<style id="theme-inline">
+/* =========================================================
+   theme.css : mode clair + corrections mobiles (toutes les pages)
+   Charger dans le <head> de chaque page, après le <style> de la page.
+   ========================================================= */
+
+/* ---------- 1. Couleurs du mode clair ---------- */
+html[data-theme="light"]{ 
+--bg-dark:#f4f7fb;--bg:#f4f7fb;
+--card-bg:#ffffff;--card:#ffffff;
+--text-main:#0a1620;--text:#0a1620;
+--text-muted:#4a5d73;--muted:#4a5d73;
+--nav-bg:#ffffff;
+--blue-neon:#0089a8;--blue:#0089a8;--blue-glow:#006f8a;
+--blue-btn:#0a435c;--blue-hover:#0d5575;
+--line:rgba(10,22,32,.1);
+color-scheme:light;
+}
+html[data-theme="light"] body{background:var(--bg-dark);color:var(--text-main)}
+html[data-theme="light"] p,
+html[data-theme="light"] li{color:#2b3a4a}
+
+/* Titres et textes qui étaient en blanc fixe */
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] .video-title,
+html[data-theme="light"] .lightbox-title,
+html[data-theme="light"] .tool-name,
+html[data-theme="light"] .plan h4,
+html[data-theme="light"] .plan li span,
+html[data-theme="light"] .faq summary,
+html[data-theme="light"] .option strong,
+html[data-theme="light"] .soft-chip,
+html[data-theme="light"] .filter-chip,
+html[data-theme="light"] .share-label,
+html[data-theme="light"] .form-control{color:var(--text-main)}
+html[data-theme="light"] .logo,
+html[data-theme="light"] .works-nav a,
+html[data-theme="light"] .nav-main a,
+html[data-theme="light"] .nav-links a{color:#2b3a4a}
+html[data-theme="light"] .works-nav a:hover,
+html[data-theme="light"] .works-nav a.active,
+html[data-theme="light"] .nav-links a:hover{color:#0089a8;background:rgba(0,137,168,.1)}
+html[data-theme="light"] .nav-main a:hover{color:#0a0a0a;background:rgba(0,0,0,.05)}
+html[data-theme="light"] .nav-main a.active{color:#0a0a0a}
+html[data-theme="light"] .nav-main a.hl{color:#d95800}
+
+/* Fonds des blocs */
+html[data-theme="light"] header,
+html[data-theme="light"] .header-nav,
+html[data-theme="light"] .nav-main{background:rgba(255,255,255,.95)}
+html[data-theme="light"] .project-card,
+html[data-theme="light"] .video-card,
+html[data-theme="light"] .card,
+html[data-theme="light"] .offer-box,
+html[data-theme="light"] .plan,
+html[data-theme="light"] .tool,
+html[data-theme="light"] .soft-chip,
+html[data-theme="light"] .option,
+html[data-theme="light"] .skills-container,
+html[data-theme="light"] .soft-skills-container,
+html[data-theme="light"] .certif-card,
+html[data-theme="light"] .cv-container,
+html[data-theme="light"] .contact-form,
+html[data-theme="light"] .modal,
+html[data-theme="light"] .faq details,
+html[data-theme="light"] .lightbox-text,
+html[data-theme="light"] .toc,
+html[data-theme="light"] .pn a,
+html[data-theme="light"] .search input,
+html[data-theme="light"] .filter-chip,
+html[data-theme="light"] .share-label,
+html[data-theme="light"] .card-desc-preview,
+html[data-theme="light"] .body{
+background:#ffffff;
+border-color:var(--line);
+box-shadow:0 8px 24px rgba(10,22,32,.07);
+}
+html[data-theme="light"] .objective-content{background:linear-gradient(135deg,#ffffff,#eaf1f8)!important;border-color:rgba(0,137,168,.25)!important}
+html[data-theme="light"] .hero::before{opacity:.5}
+html[data-theme="light"] .accordion-content{background:rgba(10,22,32,.03)}
+html[data-theme="light"] .form-control{background:#fff;border-color:rgba(10,22,32,.18)}
+html[data-theme="light"] .filter-chip:hover,
+html[data-theme="light"] .filter-chip.active{color:#0a0a0a}
+html[data-theme="light"] .pill{background:rgba(255,255,255,.92);color:var(--text-main)}
+html[data-theme="light"] .avail{background:#fff;color:var(--text-main)}
+html[data-theme="light"] .modal-close{background:rgba(10,22,32,.06);color:var(--text-main)}
+html[data-theme="light"] .cv-text p{color:#5b6b7d}
+html[data-theme="light"] .share-circle{box-shadow:0 4px 14px rgba(10,22,32,.2)}
+
+/* ---------- 2. Bouton mode clair / sombre ---------- */
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--blue-neon);background:transparent;color:var(--blue-neon);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px;transition:background-color .3s,color .3s,transform .2s}
+.theme-toggle:hover{background:var(--blue-neon);color:#070a0e;transform:translateY(-1px)}
+.theme-toggle:focus-visible{outline:2px solid var(--blue-glow);outline-offset:3px}
+html[data-theme="light"] .theme-toggle:hover{color:#fff}
+
+/* ---------- 3. Corrections responsives ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+img{max-width:100%}
+iframe{max-width:100%}
+
+@media (max-width:900px){
+/* Le bouton, dans la barre du bas, devient une icône comme les autres */
+.nav-main .theme-toggle,
+.works-nav .theme-toggle{border:none;width:auto;height:auto;background:none;color:var(--muted);flex-direction:column;gap:4px;font-size:.7rem;padding:6px 10px;border-radius:14px;font-family:inherit}
+.nav-main .theme-toggle i,
+.works-nav .theme-toggle i{font-size:1.1rem}
+html[data-theme="light"] .nav-main .theme-toggle,
+html[data-theme="light"] .works-nav .theme-toggle{color:#2b3a4a}
+}
+
+@media (max-width:600px){
+/* Textes trop grands sur petit écran */
+.hero-name{white-space:normal;font-size:2.4rem;line-height:1}
+.hero-hook{font-size:1.9rem}
+.hero h1{font-size:30px}
+.page-hero h1{font-size:2.5rem}
+.section-title{font-size:1.7rem}
+.plan-price{font-size:1.8rem}
+.lead,.punchline{font-size:1rem}
+
+/* Cartes et blocs sur une colonne */
+.offer-cols,.plans,.projects-grid,.about-grid{grid-template-columns:1fr!important}
+.offer-box,.plan,.project-info,.contact-form,.objective-content,.skills-container,.soft-skills-container{padding:20px}
+.contact-form{width:100%}
+.hero-grid{grid-template-columns:1fr}
+
+/* Boutons qui ne débordent pas */
+.cta-container{flex-direction:column;align-items:stretch}
+.btn{text-align:center}
+
+/* Le menu du bas ne doit pas cacher le contenu */
+.share-widget{bottom:96px;right:14px}
+.lightbox-title{font-size:1rem}
+}
+
+</style>
+<style>.josy-hero .josy-stage .josy-ball{width:11cqw;height:11cqw}
+.score{position:absolute;right:5cqw;top:49%;text-align:right;color:var(--text-main);font:700 14px/1.2 Inter,sans-serif;pointer-events:none}
+.score b{font-size:30px;color:#ff7a1a;margin-left:6px}.score small{display:block;color:var(--text-muted)}
+.aim{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;z-index:6;pointer-events:none;display:none;box-shadow:0 0 0 1px #000a}</style>
 </head>
 <body>
 
-<header>
-<nav class="navbar" aria-label="Navigation principale">
-<a href="#" class="logo">Josy<span>Ratovo</span></a>
-<ul class="nav-links" id="nav-links">
-<li><a href="#qui-suis-je">À propos</a></li>
-<li><a href="#univers">Mon univers</a></li>
-<li><a href="#realisations">Réalisations</a></li>
-<li><a href="#evolution">Mon évolution</a></li>
-<li><a href="#contact">Contact</a></li>
-</ul>
-<div class="nav-actions">
-<button type="button" class="theme-btn" id="theme-btn" aria-label="Passer en mode clair" title="Mode clair / sombre"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
-<button type="button" class="info-btn" id="info-btn" aria-label="Informations sur la création de ce site" aria-haspopup="dialog" aria-controls="info-modal">i</button>
-<button class="hamburger" id="hamburger" aria-label="Ouvrir le menu"><span class="bar"></span><span class="bar"></span><span class="bar"></span></button>
-</div>
-</nav>
-</header>
+<header class="jn"><div class="jn-in topbar-inner"><a class="jn-logo" href="index.html">Josy<span>Ratovo</span></a><nav class="jn-links" aria-label="Navigation principale"><a href="index.html" aria-current="page">Accueil</a><a href="vidéo.html">Vidéos</a><a href="oeuvres.html">Images</a><a href="blog.html">Blog</a><a href="index.html#contact">Contact</a></nav><button type="button" class="jn-theme" id="theme-btn" aria-label="Changer de thème">◐</button>
+<button type="button" class="info-btn" id="info-btn" aria-label="Informations sur la création de ce site" aria-haspopup="dialog" aria-controls="info-modal">i</button></div></header>
 
 <!-- FENÊTRE D'INFORMATION (transparence IA) -->
 <div class="modal-overlay" id="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
@@ -797,87 +945,33 @@ textarea.form-control{min-height:145px}
 
   <div class="hero-grid josy-hero-grid">
     <div class="hero-left josy-hero-copy">
-      <span class="josy-eyebrow">CRÉATEUR MULTIMÉDIA · DESIGN · VIDÉO</span>
-      <h2 class="josy-manifesto">I'm not messy.<br>I'm just an <em>artist.</em></h2>
-      <p class="josy-intro">Je suis un créateur multimédia passionné par l'univers visuel. J'aime explorer, expérimenter et transformer des idées en créations qui ont du sens.</p>
+      <h2 class="josy-manifesto">Chaque seconde compte.</h2>
+      <p class="josy-intro">Votre histoire, montée au rythme de la musique. Vidéo, montage et storytelling pour les marques.</p>
       <div class="cta-container">
-        <a href="#realisations" class="btn btn-primary">Découvrir mes créations <span aria-hidden="true">↗</span></a>
+        <a href="vidéo.html" class="btn btn-primary">Voir mes réalisations</a>
         <a href="#qui-suis-je" class="btn btn-secondary">À propos de moi</a>
       </div>
-      <p class="josy-play-hint"><span aria-hidden="true">✳</span> Les objets autour de moi sont déplaçables. À vous de composer le désordre.</p>
+      <p class="josy-play-hint">Tirez le ballon en arrière, visez, puis lâchez.</p>
     </div>
 
-    <div aria-label="Interactive illustration: drag the objects into the squares" class="josy-stage" id="josyStage">
+    <div aria-label="Illustration avec un ballon interactif" class="josy-stage" id="josyStage">
     <div aria-hidden="true" class="stage-grid"></div>
     <div aria-hidden="true" class="stage-orbit orbit-one"></div>
     <div aria-hidden="true" class="stage-orbit orbit-two"></div>
-    <!-- 8 carrés vierges (comme sur ton croquis) -->
-    <div aria-hidden="true" class="slot" style="--x:27;--y:9"></div>
-    <div aria-hidden="true" class="slot" style="--x:73;--y:9"></div>
-    <div aria-hidden="true" class="slot" style="--x:12;--y:28"></div>
-    <div aria-hidden="true" class="slot" style="--x:12;--y:48"></div>
-    <div aria-hidden="true" class="slot" style="--x:12;--y:68"></div>
-    <div aria-hidden="true" class="slot" style="--x:88;--y:28"></div>
-    <div aria-hidden="true" class="slot" style="--x:88;--y:48"></div>
-    <div aria-hidden="true" class="slot" style="--x:88;--y:68"></div>
-    <!-- Avatar : humeur "tense" puis "happy" -->
-    <div aria-label="Josy, illustrated avatar. Tense while the objects are messy, happy once they are organized." class="josy-avatar" data-mood="tense" role="img">
-    <svg aria-hidden="true" viewbox="0 0 300 400">
-    <defs>
-    <filter height="160%" id="jsFog" width="160%" x="-30%" y="-30%"><fegaussianblur stddeviation="5"></fegaussianblur></filter>
-    <lineargradient id="jsSkin" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#f1b98f"></stop><stop offset="1" stop-color="#c98a66"></stop></lineargradient>
-    <lineargradient id="jsHood" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#27b8e0"></stop><stop offset="1" stop-color="#12628b"></stop></lineargradient>
-    </defs>
-    <rect fill="#b87a58" height="52" rx="14" width="32" x="134" y="206"></rect>
-    <path d="M62 400c2-80 16-128 58-146h60c42 18 56 66 58 146z" fill="url(#jsHood)" stroke="#55d7f5" stroke-width="2"></path>
-    <path d="M118 252c6 26 18 38 32 38s26-12 32-38l-12-8h-40z" fill="#0c2438"></path>
-    <path d="M140 290v32M160 290v32" stroke="#0a3a56" stroke-linecap="round" stroke-width="4"></path>
-    <g class="m-tense">
-    <path d="M96 266Q54 304 104 338M204 266Q246 304 196 338" fill="none" stroke="#1d8db5" stroke-linecap="round" stroke-width="30"></path>
-    <circle cx="104" cy="338" fill="url(#jsSkin)" r="14"></circle><circle cx="196" cy="338" fill="url(#jsSkin)" r="14"></circle>
-    </g>
-    <g class="m-happy">
-    <path d="M96 266Q48 252 38 198M204 266Q252 252 262 198" fill="none" stroke="#1d8db5" stroke-linecap="round" stroke-width="30"></path>
-    <circle cx="38" cy="190" fill="url(#jsSkin)" r="14"></circle><circle cx="262" cy="190" fill="url(#jsSkin)" r="14"></circle>
-    </g>
-    <circle cx="91" cy="156" fill="url(#jsSkin)" r="12"></circle><circle cx="209" cy="156" fill="url(#jsSkin)" r="12"></circle>
-    <ellipse cx="150" cy="148" fill="url(#jsSkin)" rx="60" ry="66"></ellipse>
-    <path d="M90 140C80 84 108 46 150 46s70 38 60 94c-8-14-14-26-18-38-30 16-66 16-96 2-4 14-6 26-6 36z" fill="#111827"></path>
-    <g class="fog">
-    <g fill="#02040a" filter="url(#jsFog)">
-    <circle cx="108" cy="52" opacity=".9" r="26"></circle><circle cx="150" cy="36" opacity=".95" r="34"></circle><circle cx="194" cy="52" opacity=".9" r="27"></circle>
-    <circle cx="126" cy="20" opacity=".85" r="22"></circle><circle cx="176" cy="22" opacity=".85" r="22"></circle>
-    </g>
-    <path d="M100 54c10-16 24-12 20 2s-20 8-15-8M142 40c14-18 32-8 24 7s-26 5-17-11M184 54c9-12 20-6 15 5" fill="none" opacity=".55" stroke="#8b93a6" stroke-linecap="round" stroke-width="3"></path>
-    </g>
-    <path d="M145 178q5 6 11 0" fill="none" stroke="#a96d50" stroke-linecap="round" stroke-width="3"></path>
-    <g class="m-tense">
-    <ellipse cx="128" cy="150" fill="#fff" rx="12" ry="14" stroke="#7b503d" stroke-width="2"></ellipse>
-    <ellipse cx="172" cy="150" fill="#fff" rx="12" ry="14" stroke="#7b503d" stroke-width="2"></ellipse>
-    <circle cx="128" cy="152" fill="#111827" r="4.5"></circle><circle cx="172" cy="152" fill="#111827" r="4.5"></circle>
-    <path d="M108 134L142 122M158 122L192 134" stroke="#111827" stroke-linecap="round" stroke-width="6"></path>
-    <path d="M126 198l8-7 8 7 8-7 8 7 8-7 8 7" fill="none" stroke="#6e3f35" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"></path>
-    <path class="sweat" d="M208 104q10 16 0 24-10-8 0-24z" fill="#8fe6ff"></path>
-    </g>
-    <g class="m-happy">
-    <path d="M112 152q16-18 32 0M156 152q16-18 32 0" fill="none" stroke="#111827" stroke-linecap="round" stroke-width="5"></path>
-    <path d="M110 128q18-10 34-2M156 126q16-8 34 2" fill="none" stroke="#111827" stroke-linecap="round" stroke-width="5"></path>
-    <path d="M124 186q26 36 52 0z" fill="#8a2f3a"></path>
-    <path d="M138 202q12-10 24 0q-12 10-24 0z" fill="#e0707a"></path>
-    <circle cx="106" cy="182" fill="#ff8a8a" opacity=".45" r="9"></circle><circle cx="194" cy="182" fill="#ff8a8a" opacity=".45" r="9"></circle>
-    </g>
-    </svg>
-    </div>
-    <!-- 8 objets, dans l'ordre d'apparition (--i) ; --x/--y = position de départ en % -->
-    <button class="chip" data-id="web" style="--x:33;--y:38;--i:0" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg><span>Web</span></button>
-    <button class="chip o" data-id="film" style="--x:30;--y:49;--i:1" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="2" width="18" x="3" y="10"></rect><path d="M3 10l2-6h16l-2 6M8 4l-2 6M14 4l-2 6"></path></svg><span>Film</span></button>
-    <button class="chip" data-id="design" style="--x:27;--y:60;--i:2" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19l-5 1zM14 6l4 4"></path></svg><span>Design</span></button>
-    <button class="chip o" data-id="workout" style="--x:29;--y:71;--i:3" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"></path></svg><span>Workout</span></button>
-    <button class="chip o" data-id="edit" style="--x:67;--y:40;--i:4" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M8.5 8 20 18M8.5 16 20 6"></path></svg><span>Edit</span></button>
-    <button class="chip" data-id="anime" style="--x:70;--y:51;--i:5" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"></path></svg><span>Anime</span></button>
-    <button class="chip o" data-id="music" style="--x:73;--y:62;--i:6" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"></path><rect height="7" rx="2" width="4" x="3" y="14"></rect><rect height="7" rx="2" width="4" x="17" y="14"></rect></svg><span>Music</span></button>
-    <button class="chip" data-id="games" style="--x:71;--y:73;--i:7" type="button"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><rect height="11" rx="5" width="20" x="2" y="7"></rect><path d="M7 10v5M4.5 12.5h5"></path><circle cx="16" cy="11.5" fill="currentColor" r=".8"></circle><circle cx="18.5" cy="14" fill="currentColor" r=".8"></circle></svg><span>Games</span></button>
-    <div aria-live="polite" class="stage-bubble" id="josyBubble" role="status"><span>Hold to organize</span></div>
+    <svg class="art" viewBox="0 0 360 400" role="img" aria-label="Un téléphone qui filme un coucher de soleil, au-dessus d’une timeline de montage calée sur la musique, avec un panier de basket">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#12305a"/><stop offset=".65" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffc18e"/></linearGradient><clipPath id="scr"><rect x="44" y="34" width="168" height="252" rx="18"/></clipPath></defs>
+<rect x="34" y="24" width="188" height="272" rx="28" fill="#02070d" stroke="#55d7f5" stroke-width="2"/>
+<g clip-path="url(#scr)"><rect x="44" y="34" width="168" height="252" fill="url(#sky)"/><circle cx="128" cy="190" r="34" fill="#ffd9a8"/>
+<path d="M44 215l50-30 40 22 38-36 40 34v81H44z" fill="#173a52"/><path d="M44 250l62-22 52 20 54-24v62H44z" fill="#07111d"/>
+<g fill="#02070d"><circle cx="100" cy="222" r="7"/><path d="M93 232h14l5 30h-7l-2 20h-6l-2-20h-7z"/></g></g>
+<circle cx="62" cy="52" r="5" fill="#ff4a4a" class="rec"/><text x="73" y="56" fill="#fff" font-size="11" font-family="Inter,sans-serif">REC</text>
+<path d="M56 62v-2M200 62v-2" /><path d="M60 254v18h18M196 254v18h-18" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>
+<g fill="none" stroke-linecap="round"><rect x="250" y="62" width="90" height="56" rx="6" stroke="#a9bbcd" stroke-width="3"/><rect x="278" y="88" width="34" height="24" stroke="#ff7a1a" stroke-width="3"/><ellipse cx="295" cy="120" rx="34" ry="7" stroke="#ff7a1a" stroke-width="5"/><path d="M263 122l13 34M278 127l7 29M295 128v28M312 127l-7 29M327 122l-13 34M270 141h50" stroke="#a9bbcd" stroke-width="1.5"/></g>
+<rect x="18" y="310" width="324" height="76" rx="14" fill="#06121e" stroke="#55d7f5" stroke-opacity=".3"/>
+<g fill="#27b8e0"><rect x="28" y="320" width="54" height="28" rx="5"/><rect x="86" y="320" width="36" height="28" rx="5" fill="#ff7a1a"/><rect x="126" y="320" width="70" height="28" rx="5"/><rect x="200" y="320" width="36" height="28" rx="5" fill="#ff7a1a"/><rect x="240" y="320" width="92" height="28" rx="5"/></g>
+<path d="M30 366v6M42 360v18M54 364v10M66 356v26M78 365v8M90 357v24M102 364v10M114 367v4M126 356v26M138 362v14M150 366v6M162 359v20M174 365v8M186 361v16M200 356v26M212 364v10M224 367v4M240 356v26M252 362v14M264 366v6M276 358v22M288 364v10M300 367v4M312 361v16M324 365v8" stroke="#a9bbcd" stroke-width="3" stroke-linecap="round"/>
+<g class="head"><path d="M28 310v76" stroke="#fff" stroke-width="2"/><path d="M22 306h12l-6 9z" fill="#fff"/></g>
+</svg>
     <!-- Ballon -->
     <button aria-label="Basketball. Tap to bounce it, or move your phone to roll it." class="josy-ball" id="josyBall" type="button">
     <svg aria-hidden="true" viewbox="0 0 100 100">
@@ -888,51 +982,38 @@ textarea.form-control{min-height:145px}
     <ellipse cx="34" cy="28" fill="#fff" opacity=".22" rx="9" ry="5" transform="rotate(-35 34 28)"></ellipse>
     </svg>
     </button>
+    <div class="score" aria-live="polite">Score <b id="score">0</b><small>Record <span id="best">0</span></small></div>
     <div class="stage-tools">
-    <button class="stage-tool" id="resetStickers" type="button">↺ Reset</button>
-    <button class="stage-tool" hidden="" id="tiltBtn" type="button">Enable tilt</button>
+    
     </div>
     </div>
     <nav class="hero-pills" aria-label="Accès rapides"><a href="#realisations" class="pill">Mes créations <b>↗</b></a><a href="#contact" class="pill">Me contacter <b>↗</b></a></nav>
   </div>
 </section>
 
-<!-- À PROPOS -->
-<section id="qui-suis-je" class="about-section fade-in-section editorial-about">
-  <div class="editorial-heading"><div><span class="editorial-kicker">01 / À PROPOS</span><h2 class="section-title">Derrière chaque projet,<br><em>une intention.</em></h2></div><p class="editorial-lead">Un esprit curieux, une vision créative. J'aime observer, comprendre, imaginer et essayer autrement.</p></div>
-  <div class="editorial-about-grid">
-    <article class="editorial-bio"><span class="editorial-index">[ 01 — QUI SUIS-JE ? ]</span><p class="editorial-name">Un esprit <em>curieux.</em></p><p>Je suis Josy Ratovo, un créateur multimédia qui aime donner forme aux idées.</p><p>Entre design graphique, montage vidéo et conception numérique, je trouve mon inspiration dans différents univers créatifs.</p><p>Je suis de ceux qui aiment observer, comprendre, imaginer et essayer autrement.</p><div class="editorial-signature">Curiosité · Création · Évolution</div></article>
-    <article class="editorial-skills"><div class="editorial-subhead"><span class="editorial-index">[ 02 — MON PARCOURS ]</span><h3>Apprendre,<br><em>expérimenter.</em></h3></div><p class="editorial-lead">Mon parcours s'est construit autour de la curiosité et de l'apprentissage. J'ai exploré plusieurs domaines, découvert différents outils et développé mes compétences à travers la pratique.</p><p class="editorial-lead">Chaque nouvelle expérience m'a permis de découvrir une autre façon de créer.</p><div class="editorial-signature">Apprendre. Recommencer. Progresser.</div></article>
-  </div>
-  <div class="editorial-strengths"><div><span class="editorial-index">[ 03 — MA VISION ]</span><h3>La créativité n'a pas<br><em>un seul chemin.</em></h3></div><div class="editorial-chips"><span>Sortir des habitudes</span><span>Mélanger les idées</span><span>Explorer</span><span>Créer avec intention</span></div></div>
+<section id="qui-suis-je" class="x">
+<h2>Derrière chaque projet, une intention.</h2>
+<p>Je suis Josy Ratovo, un créateur multimédia passionné par l’univers visuel. Entre le montage vidéo, la réalisation audiovisuelle, le design graphique et la conception numérique, j’aime explorer différents domaines et apprendre à travers chaque projet.</p>
+<h3>Apprendre, expérimenter.</h3>
+<p>Mon parcours s’est construit autour de la curiosité et de la pratique. J’ai exploré plusieurs domaines, découvert différents outils et développé mes compétences en réalisant mes propres projets. Chaque expérience m’a permis d’apprendre, de faire des erreurs et de trouver de nouvelles façons de créer.</p>
+<h3>La créativité n’a pas un seul chemin.</h3>
+<p>Sortir des habitudes, mélanger les idées, explorer de nouvelles possibilités, créer avec intention.</p>
 </section>
 
-<!-- UNIVERS CRÉATIF -->
-<section id="univers" class="offer-section fade-in-section redesigned-offer creative-universe">
-  <div class="redesign-section-intro"><span class="redesign-kicker">02 / MON UNIVERS CRÉATIF</span><h2 class="section-title">Plusieurs disciplines.<br><em>Une seule passion : créer.</em></h2><p>Chaque domaine m'offre une autre manière de raconter, de composer et de donner forme à une idée.</p></div>
-  <div class="redesign-services-list no-img">
-    <article class="redesign-service-row"><span class="redesign-service-number">[ 01 ]</span><div class="redesign-service-copy"><h3>Design graphique</h3><div class="service-tags"><span>Composition</span><span>Couleurs</span><span>Identité visuelle</span></div><p>Donner une identité aux idées à travers les formes, les couleurs et la composition.</p></div></article>
-    <article class="redesign-service-row"><span class="redesign-service-number">[ 02 ]</span><div class="redesign-service-copy"><h3>Montage vidéo & motion design</h3><div class="service-tags"><span>Narration</span><span>Rythme</span><span>Mouvement</span></div><p>Raconter, rythmer et donner une nouvelle dimension aux images.</p></div></article>
-    <article class="redesign-service-row"><span class="redesign-service-number">[ 03 ]</span><div class="redesign-service-copy"><h3>Conception numérique</h3><div class="service-tags"><span>UI / UX</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div><p>Imaginer et concevoir des expériences web avec une attention particulière au visuel et à l'expérience utilisateur.</p></div></article>
-  </div>
-</section>
-
-<!-- MON ÉVOLUTION -->
-<section id="evolution" class="objective-section fade-in-section editorial-audiovisual evolution-section">
-  <div class="editorial-banner evolution-banner"><div><span class="editorial-kicker">03 / MON ÉVOLUTION</span><h2 class="section-title">Chaque expérience<br><em>laisse une trace.</em></h2><p>Je ne vois pas la création comme une ligne droite, mais comme un mouvement : découvrir, apprendre, essayer et recommencer.</p></div></div>
-  <div class="redesign-process-grid evolution-grid">
-    <article><span>01 / DÉCOUVRIR</span><h4>Ouvrir le champ.</h4><p>Explorer de nouveaux univers et trouver ce qui m'inspire.</p></article>
-    <article><span>02 / APPRENDRE</span><h4>Comprendre les outils.</h4><p>Développer mes compétences et apprendre par la pratique.</p></article>
-    <article><span>03 / EXPÉRIMENTER</span><h4>Oser essayer.</h4><p>Tester, faire des erreurs et chercher des approches différentes.</p></article>
-    <article><span>04 / CRÉER</span><h4>Donner forme.</h4><p>Transformer mes idées en projets concrets et continuer à évoluer.</p></article>
-  </div>
-</section>
+<section id="offre" class="x">
+<h2>Des compétences, plusieurs façons de créer.</h2>
+<p>Mon domaine de prédilection reste l’audiovisuel. J’accorde une attention particulière à la réalisation et au montage vidéo, tout en explorant d’autres disciplines créatives.</p>
+<div class="x3">
+<div><h3>Vidéaste</h3><p>Filmer avec une intention.</p><ul><li>Vidéos publicitaires</li><li>Présentation de produits</li><li>Vidéos promotionnelles</li><li>Contenus pour les réseaux sociaux</li></ul></div>
+<div><h3>Monteur vidéo</h3><p>Chaque seconde compte.</p><ul><li>Montage vidéo</li><li>Storytelling</li><li>Rythme et synchronisation musicale</li><li>Sound design</li><li>Étalonnage et correction colorimétrique</li></ul></div>
+<div><h3>Compétences complémentaires</h3><p>Explorer d’autres formes de création.</p><ul><li>Motion design</li><li>Design graphique</li><li>Identité visuelle</li><li>Conception UI/UX</li><li>Intégration web</li></ul></div>
+</div></section>
 
 <!-- RÉALISATIONS -->
 <section id="realisations" class="projects-section fade-in-section redesigned-intro">
-  <div class="redesign-intro-head"><div><span class="redesign-kicker">04 / MES RÉALISATIONS</span><h2 class="section-title">Des idées, des essais,<br><em>des créations.</em></h2></div><p>Chaque projet est une partie de mon univers. Certains m'ont permis d'explorer le design, d'autres de travailler le mouvement, la narration ou la conception d'expériences numériques.</p></div>
+  <div class="x"><h2>Des idées, des essais, des créations.</h2><p>Chaque projet représente une occasion d’explorer, d’apprendre et de mettre mes compétences en pratique. De l’audiovisuel au design graphique, en passant par la conception numérique, voici quelques-unes de mes réalisations.</p></div>
   <div class="projects-grid">
-    <article class="project-card"><div class="redesign-service-image project-cover"><img src="image/venty.jpg" alt="Interface du projet Venty" loading="lazy" decoding="async"></div><div class="project-info"><span class="project-tag">Conception numérique · UI / UX</span><h3>Venty</h3><p>Un concept de plateforme imaginé autour de la visibilité des initiatives solidaires et du suivi de leur impact.</p><a href="https://venty-six.vercel.app/accueil.html" class="card-btn">Découvrir le projet ↗</a></div></article>
+    <article class="project-card"><div class="redesign-service-image project-cover"><img src="image/venty.jpg" alt="Interface du projet Venty" loading="lazy" decoding="async"></div><div class="project-info"><h3>Venty</h3><p>Un concept de plateforme imaginé autour de la visibilité des initiatives solidaires et du suivi de leur impact.</p><a href="https://venty-six.vercel.app/accueil.html" class="card-btn">Découvrir le projet ↗</a></div></article>
     <article class="project-card">
       <div class="slider-container-3d">
         <div class="carousel-3d" id="carousel3d">
@@ -942,51 +1023,33 @@ textarea.form-control{min-height:145px}
           <div class="slide-card-3d"><img src="image/moodboard-josy-ratovo.jpg" alt="Moodboard créatif" loading="lazy" decoding="async"></div>
         </div>
       </div>
-      <div class="project-info"><span class="project-tag">Design graphique</span><h3>Créations visuelles</h3><p>Affiches, compositions et explorations graphiques : des essais pour travailler les formes, les couleurs et l'identité.</p><a href="oeuvres.html" class="card-btn">Voir les créations ↗</a></div>
+      <div class="project-info"><h3>Créations visuelles</h3><p>Affiches, compositions et explorations graphiques : des essais pour travailler les formes, les couleurs et l'identité.</p><a href="oeuvres.html" class="card-btn">Voir les créations ↗</a></div>
     </article>
     <article class="project-card">
       <div class="lp-mock" aria-hidden="true"><span class="lp-bar"></span><span class="lp-title"></span><span class="lp-sub"></span><span class="lp-btn"></span><div class="lp-row"><i></i><i></i><i></i></div></div>
-      <div class="project-info"><span class="project-tag">Conception numérique · Copywriting</span><h3>Conception landing page</h3><p>Une page claire pour un seul objectif : titre qui explique la valeur, preuve sociale, questions fréquentes et bouton d'action.</p><a href="#contact" class="card-btn">Demander une landing page ↗</a></div>
+      <div class="project-info"><h3>Conception landing page</h3><p>Une page claire pour un seul objectif : titre qui explique la valeur, preuve sociale, questions fréquentes et bouton d'action.</p><a href="#contact" class="card-btn">Demander une landing page ↗</a></div>
     </article>
   </div>
-  <div class="offer-proof"><p>Derrière chaque réalisation, il y a une intention, des choix créatifs et une envie de faire mieux.</p><a href="oeuvres.html" class="see-all-btn">Explorer toutes mes créations ↗</a></div>
-</section>
-
-<!-- MON APPROCHE -->
-<section class="objective-section fade-in-section editorial-audiovisual approach-section">
-  <div class="editorial-banner"><div><span class="editorial-kicker">05 / MON APPROCHE</span><h2 class="section-title">Je ne cherche pas seulement à faire.<br><em>Je cherche à comprendre.</em></h2><p>Avant de créer, j'aime observer et réfléchir. Je m'intéresse aux détails, aux associations inattendues et aux possibilités qu'offre chaque idée. Je préfère expérimenter plutôt que rester dans une seule manière de faire. Chaque projet est une nouvelle occasion d'apprendre.</p></div></div>
+  <div class="x"><h2>Ma plus belle réalisation : mon portfolio.</h2>
+<p>Ce site est probablement le projet auquel j’ai consacré le plus de temps. Pendant plusieurs mois, j’ai construit chaque partie progressivement, en intégrant le code morceau par morceau. J’ai recommencé plusieurs fois le design et le copywriting, surtout pour qu’on comprenne qu’il ne contient pas qu’une seule page, puis retravaillé l’interface, l’expérience utilisateur et la typographie pour obtenir un résultat qui me ressemble.</p>
+<p>J’ai également utilisé Firebase pour mettre en place un <a href="blog.html">blog</a> dont je suis le seul à pouvoir publier les articles.</p>
+<p>Le chemin n’a pas toujours été simple. J’ai reçu des critiques, parfois difficiles à entendre, mais elles m’ont surtout aidé à repérer mes erreurs et à améliorer mon travail.</p>
+<p>Ce portfolio n’est pas encore parfait. Mais il m’a appris une chose : en avançant étape par étape, même un projet qui semble immense au départ peut prendre forme. Je continue de l’améliorer et je serais ravi de recevoir vos retours, critiques constructives comprises !</p></div>
 </section>
 
 <!-- SOCIAL BATTERY + CONTACT -->
 <section id="contact" class="contact-section fade-in-section editorial-contact">
   <div class="social-low-note" id="socialBatteryDestination"></div>
-  <div class="editorial-contact-heading"><span class="editorial-kicker">06 / CRÉONS QUELQUE CHOSE ENSEMBLE</span><h2 class="section-title">Les idées méritent<br><em>de prendre vie.</em></h2><p class="contact-intro">Je suis ouvert aux collaborations, aux nouvelles opportunités et aux rencontres créatives. Parfois, tout commence par une simple conversation.</p></div>
+  <div class="editorial-contact-heading"><h2 class="section-title">Les idées méritent de prendre forme.</h2><p class="contact-intro">Je suis ouvert aux collaborations, aux nouvelles opportunités et aux rencontres créatives. Parfois, tout commence par une simple conversation.</p></div>
   <div class="editorial-contact-layout">
-    <div class="editorial-contact-note"><span class="editorial-index">[ PRENONS CONTACT ]</span><h3>Une idée en tête ?<br><em>Parlons-en.</em></h3><p>Vous avez un projet, une envie ou simplement une idée qui cherche sa forme ? Je serais ravi d'en discuter avec vous.</p><a href="https://wa.me/261330128699" target="_blank" rel="noopener" class="btn-whatsapp">Me contacter sur WhatsApp <span aria-hidden="true">↗</span></a></div>
+    <div class="editorial-contact-note"><h3>Une idée en tête ?<br><em>Parlons-en.</em></h3><p>Vous avez un projet vidéo, une envie ou simplement une idée à concrétiser ? Je serais ravi d'en discuter avec vous.</p><a href="https://wa.me/261330128699" target="_blank" rel="noopener" class="btn-whatsapp">Me contacter sur WhatsApp <span aria-hidden="true">↗</span></a></div>
     <form class="contact-form" id="contactForm"><div class="form-group"><label for="name">Votre nom</label><input type="text" id="name" name="name" class="form-control" required placeholder="Ex. : Jean Dupont"></div><div class="form-group"><label for="email">Votre adresse e-mail</label><input type="email" id="email" name="email" class="form-control" required placeholder="nom@domaine.com"></div><div class="form-group"><label for="message">Parlez-moi de votre projet</label><textarea id="message" name="message" class="form-control" required placeholder="Que souhaitez-vous créer ?"></textarea></div><button type="submit" class="btn-submit" id="submitBtn">Envoyer ma demande <span aria-hidden="true">↗</span></button><div class="form-status" id="formStatus" aria-live="polite"></div></form>
   </div>
 </section>
 </main>
-
 <script>
 // Le site ne bloque plus les captures d’écran et ne floute plus la page
 // lorsque le visiteur change d’onglet ou d’application.
-
-// Mode sombre / clair
-const themeBtn=document.getElementById('theme-btn'),metaTheme=document.getElementById('meta-theme');
-function applyTheme(t){
-if(t==='light')document.documentElement.setAttribute('data-theme','light');else document.documentElement.removeAttribute('data-theme');
-themeBtn.setAttribute('aria-label',t==='light'?'Passer en mode sombre':'Passer en mode clair');
-if(metaTheme)metaTheme.setAttribute('content',t==='light'?'#f4f7fb':'#0a0a0a');
-}
-applyTheme(document.documentElement.getAttribute('data-theme')==='light'?'light':'dark');
-themeBtn.addEventListener('click',()=>{
-const next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
-document.documentElement.classList.add('theme-anim');
-applyTheme(next);
-try{localStorage.setItem('theme',next)}catch(e){}
-setTimeout(()=>document.documentElement.classList.remove('theme-anim'),400);
-});
 
 // Fenêtre d'information (icône "i")
 const infoBtn=document.getElementById('info-btn'),infoModal=document.getElementById('info-modal'),infoClose=document.getElementById('info-close');
@@ -1063,11 +1126,6 @@ if (contactForm && formStatus && submitBtn) {
   });
 }
 
-// Menu Hamburger
-const hamburger=document.getElementById('hamburger'),navLinks=document.getElementById('nav-links');
-hamburger.addEventListener('click',()=>{hamburger.classList.toggle('active');navLinks.classList.toggle('active')});
-document.querySelectorAll('.nav-links a').forEach(l=>l.addEventListener('click',()=>{hamburger.classList.remove('active');navLinks.classList.remove('active')}));
-
 // Les interactions liées aux anciens blocs Venty / carrousel ont été retirées :
 // cette version du portfolio présente les réalisations dans une grille simple.
 
@@ -1133,224 +1191,59 @@ document.addEventListener('DOMContentLoaded',loadLikesOnStartup);
 
 <script id="josy-hero-interactions">
 (function(){
-  const stage=document.getElementById('josyStage');
-  if(!stage||stage.dataset.v2)return;
-  stage.dataset.v2='1';
-  const $=s=>stage.querySelector(s), $$=s=>[...stage.querySelectorAll(s)];
-  const chips=$$('.chip'), slots=$$('.slot'), avatar=$('.josy-avatar');
-  const bubble=$('#josyBubble'), bubbleText=bubble.querySelector('span');
-  const ball=$('#josyBall'), roll=ball.querySelector('.ball-roll');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage=document.getElementById('josyStage'), art=stage.querySelector('.art');
+  const ball=document.getElementById('josyBall'), roll=ball.querySelector('.ball-roll');
+  const scoreEl=document.getElementById('score'), bestEl=document.getElementById('best');
   const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
-  const num=(el,k)=>+el.style.getPropertyValue(k);
-  const setPos=(el,x,y)=>{el.style.setProperty('--x',x);el.style.setProperty('--y',y)};
-  const home=new Map(chips.map(c=>[c,[num(c,'--x'),num(c,'--y')]]));
-  let held=null,dx=0,dy=0,target=-1;
-
-  /* ---------- Bulle + humeur ---------- */
-  function say(t){
-    if(bubbleText.textContent===t)return;
-    bubbleText.textContent=t;
-    bubble.classList.remove('pop');void bubble.offsetWidth;bubble.classList.add('pop');
-  }
-  function refresh(){
-    const done=chips.every(c=>c.dataset.slot!==undefined);
-    avatar.dataset.mood=done?'happy':'tense';
-    say(held?'Drop it in a square':done?'Thanks!':'Hold to organize');
-  }
-
-  /* ---------- Carrés ---------- */
-  function freeSlot(c){
-    if(c.dataset.slot===undefined)return;
-    const s=slots[+c.dataset.slot];
-    s.classList.remove('is-filled');
-    delete c.dataset.slot;
-  }
-  function settle(c){
-    c.classList.add('is-settling');
-    clearTimeout(c._t);
-    c._t=setTimeout(()=>c.classList.remove('is-settling'),420);
-  }
-  function put(c,i){
-    freeSlot(c);
-    const s=slots[i];
-    s.classList.add('is-filled');
-    c.dataset.slot=i;
-    setPos(c,num(s,'--x'),num(s,'--y'));
-    settle(c);
-  }
-  function sendHome(c){freeSlot(c);setPos(c,...home.get(c));settle(c)}
-  function nearestFree(c,r){
-    const cx=num(c,'--x')/100*r.width, cy=num(c,'--y')/100*r.height;
-    let best=-1,bd=1e9;
-    slots.forEach((s,i)=>{
-      if(s.classList.contains('is-filled'))return;
-      const d=Math.hypot(num(s,'--x')/100*r.width-cx,num(s,'--y')/100*r.height-cy);
-      if(d<bd){bd=d;best=i}
-    });
-    return bd<r.width*.24?best:-1;
-  }
-
-  /* ---------- Glisser-déposer ---------- */
-  chips.forEach(c=>{
-    c.addEventListener('pointerdown',e=>{
-      if(e.button>0)return;
-      e.preventDefault();
-      const r=stage.getBoundingClientRect();
-      held=c;freeSlot(c);
-      c.classList.remove('is-settling');
-      c.classList.add('is-held');
-      stage.classList.add('is-holding');
-      c.setPointerCapture(e.pointerId);
-      dx=(e.clientX-r.left)/r.width*100-num(c,'--x');
-      dy=(e.clientY-r.top)/r.height*100-num(c,'--y');
-      refresh();
-    });
-    c.addEventListener('pointermove',e=>{
-      if(held!==c)return;
-      const r=stage.getBoundingClientRect();
-      setPos(c,clamp((e.clientX-r.left)/r.width*100-dx,9,91),clamp((e.clientY-r.top)/r.height*100-dy,5,95));
-      target=nearestFree(c,r);
-      slots.forEach((s,k)=>s.classList.toggle('is-target',k===target));
-    });
-    const end=()=>{
-      if(held!==c)return;
-      const t=target;held=null;target=-1;
-      c.classList.remove('is-held');
-      stage.classList.remove('is-holding');
-      slots.forEach(s=>s.classList.remove('is-target'));
-      t>=0?put(c,t):sendHome(c);
-      refresh();
-    };
-    c.addEventListener('pointerup',end);
-    c.addEventListener('pointercancel',end);
-    c.addEventListener('animationend',()=>c.classList.add('rose'));
-    // Clavier : Entrée / Espace = envoyer au premier carré libre (ou renvoyer)
-    c.addEventListener('keydown',e=>{
-      if(e.key!=='Enter'&&e.key!==' ')return;
-      e.preventDefault();
-      if(c.dataset.slot!==undefined)sendHome(c);
-      else{const i=slots.findIndex(s=>!s.classList.contains('is-filled'));if(i>=0)put(c,i)}
-      refresh();
-    });
-  });
-
-  /* ---------- Apparition + reset ---------- */
-  const live=()=>stage.classList.add('is-live');
-  if(reduce)live();
-  else new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){live();ob.disconnect()}},{threshold:.35}).observe(stage);
-
-  $('#resetStickers').addEventListener('click',()=>{
-    chips.forEach(c=>{freeSlot(c);setPos(c,...home.get(c));c.classList.remove('rose','is-settling')});
-    stage.classList.remove('is-live');void stage.offsetWidth;
-    requestAnimationFrame(live);
-    refresh();
-  });
-
-  /* ---------- Ballon : physique ---------- */
+  const dots=[...Array(8)].map(()=>{const d=document.createElement('i');d.className='aim';stage.appendChild(d);return d});
   const R={x:0,y:0,vx:0,vy:0,a:0};
-  let W=0,H=0,r=0,gx=0,gy=1,raf=0,last=0,vis=true,inited=false;
-  const draw=()=>{
-    ball.style.transform=`translate3d(${R.x-r}px,${R.y-r}px,0)`;
-    roll.setAttribute('transform',`rotate(${R.a*57.2958} 50 50)`);
-  };
+  let began=0,W=0,H=0,r=0,G=0,rim=[],shot=false,scored=false,start=null,raf=0,last=0,score=0,best=0,timer=0;
+  try{best=+localStorage.getItem('basket_best')||0}catch(e){}
+  bestEl.textContent=best;
+  const draw=()=>{ball.style.transform=`translate3d(${R.x-r}px,${R.y-r}px,0)`;roll.setAttribute('transform',`rotate(${R.a*57.3} 50 50)`)};
+  let spot=[.26,.66];
+  /* nouvelle place au hasard, assez loin de la précédente et toujours à portée du panier */
+  function move(){let x,y;do{x=.12+Math.random()*.43;y=.48+Math.random()*.26}while(Math.hypot(x-spot[0],y-spot[1])<.14);spot=[x,y]}
+  function rest(){if(shot)move();cancelAnimationFrame(raf);raf=0;clearTimeout(timer);timer=0;shot=false;R.x=W*spot[0];R.y=H*spot[1];R.vx=R.vy=0;draw()}
   function measure(){
-    W=stage.clientWidth;H=stage.clientHeight;r=ball.offsetWidth/2;
-    if(!inited){R.x=W*.84;R.y=H-r;inited=true}
-    R.x=clamp(R.x,r,W-r);R.y=clamp(R.y,r,H-r);draw();
+    W=stage.clientWidth;H=stage.clientHeight;r=ball.offsetWidth/2;G=2.2*H;
+    const s=stage.getBoundingClientRect(), m=art.getScreenCTM(); if(!m)return;
+    rim=[261,329].map(x=>{const p=new DOMPoint(x,120).matrixTransform(m);return{x:p.x-s.left-stage.clientLeft,y:p.y-s.top-stage.clientTop}});
+    rest();
   }
+  function setScore(n){score=n;scoreEl.textContent=n;if(n>best){best=n;bestEl.textContent=n;try{localStorage.setItem('basket_best',n)}catch(e){}}}
+  function miss(){if(!scored){scored=true;setScore(0)}}
   function step(t){
-    const dt=Math.min((t-last)/1000||.016,.034);last=t;
-    const G=3.1*H, floor=H-r, onFloor=R.y>=floor-.5;
-    R.vx+=gx*G*dt;R.vy+=gy*G*dt;
-    R.vx*=1-(onFloor?1.6:.25)*dt;
-    R.x+=R.vx*dt;R.y+=R.vy*dt;
-    if(R.x<r){R.x=r;R.vx=-R.vx*.55}else if(R.x>W-r){R.x=W-r;R.vx=-R.vx*.55}
-    if(R.y<r){R.y=r;R.vy=-R.vy*.55}
-    else if(R.y>floor){R.y=floor;R.vy=Math.abs(R.vy)<60?0:-R.vy*.58}
-    R.a+=R.vx/r*dt;
-    draw();
-    const still=Math.hypot(R.vx,R.vy)<4&&Math.abs(gx*G)<60&&(R.y>=floor-.5||gy*G<60);
-    raf=(still||!vis)?0:requestAnimationFrame(step);
-  }
-  function kick(){if(!raf&&vis){last=performance.now();raf=requestAnimationFrame(step)}}
-  new ResizeObserver(measure).observe(stage);
-  new IntersectionObserver(en=>{vis=en[0].isIntersecting;if(vis)kick()}).observe(stage);
-
-  /* ---------- Ballon : mouvement du téléphone (inclinaison + secousses) ---------- */
-  function onTilt(e){
-    if(e.gamma==null&&e.beta==null)return;
-    const g=clamp(e.gamma||0,-90,90)*Math.PI/180, b=clamp(e.beta||0,-90,90)*Math.PI/180;
-    gx+=(Math.sin(g)-gx)*.25;gy+=(Math.sin(b)-gy)*.25;
-    kick();
-  }
-  function onMotion(e){
-    const a=e.acceleration;
-    if(!a||(a.x==null&&a.y==null))return;
-    const ax=a.x||0, ay=a.y||0;
-    if(Math.hypot(ax,ay)<1.5)return;           // ignore les petits tremblements de la main
-    R.vx=clamp(R.vx-ax*H*.05,-3*H,3*H);         // le ballon part à l'opposé de ton geste
-    R.vy=clamp(R.vy+ay*H*.05,-3*H,3*H);
-    kick();
-  }
-  const tiltBtn=$('#tiltBtn');
-  const listen=()=>{addEventListener('deviceorientation',onTilt);addEventListener('devicemotion',onMotion)};
-  if(!reduce&&('DeviceOrientationEvent' in window||'DeviceMotionEvent' in window)){
-    if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){
-      tiltBtn.hidden=false; // iPhone : l'autorisation doit venir d'un geste
-      tiltBtn.addEventListener('click',async()=>{
-        try{
-          const s=await DeviceOrientationEvent.requestPermission();
-          if(s==='granted'){listen();tiltBtn.hidden=true}
-          else tiltBtn.textContent='Motion blocked';
-        }catch(_){tiltBtn.textContent='Motion unavailable'}
+    const total=clamp((t-last)/1000,0,.034);last=t;
+    for(let i=0;i<4;i++){
+      const dt=total/4, py=R.y;
+      R.vy+=G*dt;R.x+=R.vx*dt;R.y+=R.vy*dt;R.a+=R.vx/r*dt;
+      if(R.x<r){R.x=r;R.vx=Math.abs(R.vx)*.6}else if(R.x>W-r){R.x=W-r;R.vx=-Math.abs(R.vx)*.6}
+      rim.forEach(p=>{
+        const dx=R.x-p.x,dy=R.y-p.y,d=Math.hypot(dx,dy),min=r+2;
+        if(d>0&&d<min){const nx=dx/d,ny=dy/d,v=R.vx*nx+R.vy*ny;R.x=p.x+nx*min;R.y=p.y+ny*min;if(v<0){R.vx-=1.6*v*nx;R.vy-=1.6*v*ny}}
       });
-    }else listen();
+      if(!scored&&R.vy>0&&py<rim[0].y&&R.y>=rim[0].y&&R.x>rim[0].x&&R.x<rim[1].x){scored=true;setScore(score+1)}
+      if(R.y>H-r){R.y=H-r;R.vy=-R.vy*.45;R.vx*=.8;miss();if(!timer)timer=setTimeout(rest,700)}
+    }
+    if(!timer&&t-began>4000){miss();rest();return}
+    draw();raf=requestAnimationFrame(step);
   }
-
-  /* ---------- Ballon : rebond selon la force ---------- */
-  let t0=0,pmax=0,ptype='',startX=0,startY=0,lastX=0,lastY=0,dragged=false;
-  ball.addEventListener('pointerdown',e=>{
-    if(e.button!==undefined&&e.button!==0)return;
-    t0=performance.now();pmax=e.pressure;ptype=e.pointerType;
-    startX=lastX=e.clientX;startY=lastY=e.clientY;dragged=false;
-    ball.classList.add('is-charging');
-    try{ball.setPointerCapture(e.pointerId)}catch(_){}
-    e.preventDefault();
-  });
+  const speed=e=>{let x=start.x-e.clientX,y=start.y-e.clientY;const d=Math.hypot(x,y),max=W*.28,k=2.3*H/max*(d>max?max/d:1);return{d,vx:x*k,vy:y*k}};
+  const hide=()=>dots.forEach(d=>d.style.display='none');
+  ball.addEventListener('pointerdown',e=>{if(shot)return;e.preventDefault();start={x:e.clientX,y:e.clientY};ball.setPointerCapture(e.pointerId)});
   ball.addEventListener('pointermove',e=>{
-    if(!t0)return;
-    pmax=Math.max(pmax,e.pressure||0);
-    const dx=e.clientX-lastX,dy=e.clientY-lastY;
-    if(Math.hypot(e.clientX-startX,e.clientY-startY)>7)dragged=true;
-    if(dragged){
-      /* Sur téléphone, glisser le ballon le fait réellement rouler, sans capteur de mouvement. */
-      R.vx=clamp(R.vx+dx*H*.035,-2.8*H,2.8*H);
-      R.vy=clamp(R.vy+dy*H*.035,-2.8*H,2.8*H);
-      R.a+=dx/Math.max(1,r);
-      kick();
-    }
-    lastX=e.clientX;lastY=e.clientY;
+    if(!start)return;const v=speed(e);
+    dots.forEach((d,i)=>{const t=(i+1)*.045;d.style.display='block';d.style.left=R.x+v.vx*t+'px';d.style.top=R.y+v.vy*t+G*t*t/2+'px'});
   });
-  ball.addEventListener('pointerup',()=>{
-    if(!t0)return;
-    ball.classList.remove('is-charging');
-    const dur=performance.now()-t0;t0=0;
-    if(dragged){
-      /* Conserve l'élan du geste : le ballon continue à rouler après le relâchement. */
-      R.vx=clamp(R.vx,-2.8*H,2.8*H);
-      R.vy=clamp(R.vy,-2.8*H,2.8*H);
-    }else{
-      const real=(ptype==='pen'||ptype==='touch')&&pmax>0&&pmax!==1&&pmax!==.5;
-      const f=clamp(real?pmax:dur/650,.05,1);
-      R.vy=-2.43*H*(.28+.72*f);
-      R.vx+=(Math.random()-.5)*H*.4*f;
-    }
-    kick();
+  ball.addEventListener('pointerup',e=>{
+    if(!start)return;const v=speed(e);start=null;hide();
+    if(v.d<15)return;
+    R.vx=v.vx;R.vy=v.vy;shot=true;scored=false;last=began=performance.now();raf=requestAnimationFrame(step);
   });
-  ball.addEventListener('pointercancel',()=>{t0=0;ball.classList.remove('is-charging')});
-
-  refresh();
+  ball.addEventListener('pointercancel',()=>{start=null;hide()});
+  ball.setAttribute('aria-label','Ballon de basket : tirez-le en arrière puis lâchez pour tirer');
+  new ResizeObserver(measure).observe(stage);
 })();
 </script>
 
@@ -1437,5 +1330,15 @@ document.addEventListener('DOMContentLoaded',loadLikesOnStartup);
   render();start();
 })();
 </script>
+<script id="jn-theme-js">
+(function(){
+function set(t){var d=document.documentElement;t==='light'?d.setAttribute('data-theme','light'):d.removeAttribute('data-theme')}
+function saved(){try{return localStorage.getItem('theme')}catch(e){return null}}
+document.getElementById('theme-btn').addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';set(t);try{localStorage.setItem('theme',t)}catch(e){}});
+addEventListener('pageshow',function(){set(saved())});
+})();
+</script>
 </body>
 </html>
+
+      
